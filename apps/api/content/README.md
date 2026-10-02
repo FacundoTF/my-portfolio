@@ -3,8 +3,10 @@
 ## `project-overrides.json`
 
 Optional per-repository adjustments applied on top of what GitHub returns for repositories carrying
-the configured topic (`GITHUB_TOPIC`, default `portfolio`). The file is bundled with the API and
-validated at startup: an invalid file stops the server with a list of the offending paths.
+the configured topic (`GITHUB_TOPIC`, default `portfolio`; add it in the repository's About settings
+on GitHub). The file is bundled with the API and validated at startup: an invalid file stops the
+server with a list of the offending paths, and a change needs a restart or a new deployment. The
+hero, skills and experience copy is not here: see "Editing content" in the root `README.md`.
 
 Keys are repository names. Every field is optional, and unknown fields are rejected.
 

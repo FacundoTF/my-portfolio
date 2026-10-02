@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.9.x
+          # Caches the Deno and npm dependency directories, keyed on deno.lock.
+          cache: true
+
+      - name: Format
+        run: deno task fmt:check
+
+      - name: Lint
+        run: deno task lint
+
+      - name: Type check
+        run: deno task check
+
+      - name: Unit and integration tests
+        run: deno task test
+
+      - name: Build
+        run: deno task build
+
+      - name: Install Playwright browser
+        run: deno task e2e:install --with-deps
+
+      # The Playwright web server rebuilds the web app and starts the Oak server on its own.
+      - name: End-to-end tests
+        run: deno task e2e
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            e2e/playwright-report/
+            e2e/test-results/
+          retention-days: 7

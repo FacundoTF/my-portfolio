@@ -70,7 +70,7 @@ Analytics, captcha, blog, CMS, custom domain.
 | T6 | Web static sections: `ui/` atoms, hero, skills, experience with es/en content, stepped motion and reduced motion, plus tests                                              | delegated                                        | [x]    |
 | T7 | Web dynamic sections: projects (container hook + presentational list) and contact form (shared Zod validation, honeypot, states), plus tests                              | delegated                                        | [x]    |
 | T8 | Integration: Oak serves `web/dist`, `/` language redirect, `lang` and meta/OG injection, production build task, plus tests                                                | delegated                                        | [x]    |
-| T9 | E2E (Playwright + axe), GitHub Actions CI (fmt, lint, check, test), README with setup and deploy steps                                                                    | delegated                                        | [ ]    |
+| T9 | E2E (Playwright + axe), GitHub Actions CI (fmt, lint, check, test), README with setup and deploy steps                                                                    | delegated                                        | [x]    |
 
 ### T2 review follow-ups (advisory, handled in T3)
 
@@ -86,14 +86,18 @@ Analytics, captcha, blog, CMS, custom domain.
 
 ## Acceptance criteria
 
-- `deno task check`, `deno task test` and `deno task build` succeed from the repo root.
-- `/` redirects to `/es` or `/en`; both render all five sections with the correct `lang` and meta
-  tags.
-- The contact form validates on the client and server, rejects honeypot submissions, rate-limits per
-  IP, and sends through Resend.
-- Projects show only repos with the configured topic, with per-language descriptions.
-- Theme toggle persists; motion is disabled under `prefers-reduced-motion`; axe reports no serious
-  violations.
+- [x] `deno task check`, `deno task test` and `deno task build` succeed from the repo root.
+- [x] `/` redirects to `/es` or `/en`; both render all five sections with the correct `lang` and
+      meta tags.
+- [ ] The contact form validates on the client and server, rejects honeypot submissions, rate-limits
+      per IP, and sends through Resend. Verified: client validation and a valid submission (E2E,
+      console mail), server validation, honeypot and rate limit (Deno tests and T3 harness). Not
+      verified: real delivery through Resend (needs the API key and the account-owner address).
+- [ ] Projects show only repos with the configured topic, with per-language descriptions. Verified
+      by Deno tests and the empty state in E2E; no repository carries the topic yet, so a populated
+      list was not seen in a browser.
+- [x] Theme toggle persists; motion is disabled under `prefers-reduced-motion`; axe reports no
+      serious violations.
 
 ## Progress / Evidence
 
@@ -272,7 +276,47 @@ Analytics, captcha, blog, CMS, custom domain.
   `deploy` key (`install`, `build`, `runtime.entrypoint`); T9 owns the config. Follow-ups: og:image
   and `twitter:image` (switch the card to `summary_large_image`) once a share image asset exists;
   confirm KV works on Deploy without `--unstable-kv`; confirm the listen port Deploy expects. Not
-  verified: real-browser rendering from the Oak-served SPA (Playwright arrives in T9).
+  verified: real-browser rendering from the Oak-served SPA (Playwright arrives in T9). Commits
+  `832a4e2` (63 lines) and `fa5e3a1` (982 lines). Parent spot check: `deno task test` ok (145 Deno +
+  111 Vitest). Review: slice `cdb52f6..fa5e3a1` assessed medium (`.env.example` config change);
+  consent declined by user for this candidate; closed by writer self-verification plus parent spot
+  check. Next review base: `fa5e3a1`.
+- T9: E2E, CI, Deploy config and README done, in two work-unit commits: `test(e2e)` (suite plus the
+  `e2e` and `e2e:install` tasks, `e2e` added to the workspace) and `ci` (workflow, `deploy` key,
+  README, content README). E2E lives in `e2e/` and runs through Deno
+  (`deno run -A npm:playwright test`; the runner, workers and `@axe-core/playwright` all work under
+  Deno 2.9.7, so no `package.json` or Node is needed). The `webServer` runs
+  `deno task build && deno task start` on port 8787 with `APP_ENV=development`, empty
+  `RESEND_API_KEY`, `GITHUB_USERNAME` and `GITHUB_TOKEN` (empty counts as unset, so shell variables
+  cannot leak in) and `CONTACT_RATE_LIMIT_MAX=100000`. Projects: `desktop` and `mobile-320` (Desktop
+  Chrome at 320x640). Browser: Playwright's bundled Chrome headless shell downloaded and ran fine on
+  CachyOS (no system Chromium needed). Verification: `deno task fmt` + `fmt:check` ok (198 files),
+  `deno task lint` ok (165 files), `deno task check` ok, `deno task test` ok (145 Deno passed
+  - 111 Vitest passed in 21 files), `deno task build` ok, `deno task e2e` 54 passed, 0 failed (27
+    per project: locale redirect es-AR/en-US with `lang` and title, server-injected `lang` and
+    title, language switch, five sections and nav anchors in both languages, projects empty state
+    with the GitHub link, theme toggle persistence and system default, empty and valid contact
+    submission (202, focused success status), honeypot outside the tab order, no horizontal scroll,
+    reduced motion versus regular motion reveal, axe on `/es` and `/en` in light and dark themes
+    with zero serious or critical WCAG A/AA violations, plus a self-check that axe flags an injected
+    unnamed button). Also run with `CI=1` (one retry, HTML report written to
+    `e2e/playwright-report`, which the workflow uploads on failure). No app bugs were found by E2E,
+    and axe needed no fix or rule exclusion; the T7 note about the honeypot input and the `label`
+    rule did not materialise. The only failures were test expectations (an empty field yields
+    `*_too_short`, not `*_invalid`). CI (`.github/workflows/ci.yml`): push and pull_request,
+    `contents: read`, concurrency with cancel-in-progress, `actions/checkout@v6`,
+    `denoland/setup-deno@v2` pinned to `v2.9.x` with dependency cache, then fmt:check, lint, check,
+    test, build, `e2e:install --with-deps`, e2e and an `actions/upload-artifact@v4` of the report on
+    failure; YAML parses (PyYAML). Not verified: the workflow itself on GitHub (no remote). Deno
+    Deploy (docs.deno.com): the root `deno.json` `deploy` key (`install`, `build`,
+    `runtime.type: "dynamic"`, `runtime.entrypoint`) is the documented source configuration; Deploy
+    runs with `--allow-all` and accepts no custom flags; `Deno.openKv()` needs no flags there but a
+    KV database must be provisioned and assigned to the app; the docs do not mention `PORT`, but
+    locally `DENO_SERVE_ADDRESS` overrides the port passed to Oak (confirmed: with `PORT=8555` and
+    `DENO_SERVE_ADDRESS=tcp:127.0.0.1:9123` the server answered on 9123), which is the mechanism
+    Deploy relies on, so no `PORT` handling is needed. Not verified: a real deployment and real
+    Resend delivery. No server process left running, ports free. Commits: `test(e2e)` 436 added and
+    2 deleted lines (399 excl. lockfile), `ci` listed in the report.
 
 ## Engram mirror
 
@@ -281,6 +325,8 @@ topic `odd/portfolio-foundation/tasks` when available.
 
 ## Next step
 
-T9 (delegated writer): E2E (Playwright + axe) against `deno task start`, GitHub Actions CI (fmt,
-lint, check, test, build), README with setup and Deno Deploy steps (`deploy` config in `deno.json`,
-env vars, KV, port).
+Push the branch to a GitHub remote and open the slice PRs per the `feature-branch-chain` strategy
+(S1..S7 into `feat/portfolio-foundation`, then one final PR into `main`). Then, as user actions:
+configure Deno Deploy (link the repo, provision and assign a KV database, set `APP_ENV`, `SITE_URL`,
+`RESEND_API_KEY`, `GITHUB_USERNAME`) and Resend (account with the destination address, or a verified
+domain), and tag at least one repository with the `portfolio` topic.

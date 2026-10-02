@@ -68,5 +68,13 @@
     "exclude": [
       "apps/web"
     ]
+  },
+  "deploy": {
+    "install": "deno install",
+    "build": "deno task build",
+    "runtime": {
+      "type": "dynamic",
+      "entrypoint": "./apps/api/main.ts"
+    }
   }
 }
