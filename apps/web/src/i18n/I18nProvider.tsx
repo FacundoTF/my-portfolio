@@ -37,7 +37,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   const t = dictionaries[locale];
 
-  useEffect(() => applyDocumentLocale(locale, t.meta), [locale, t]);
+  useEffect(() => applyDocumentLocale(locale), [locale]);
 
   const switchLocale = useCallback((next: Locale) => {
     const { pathname, search, hash } = globalThis.location;

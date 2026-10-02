@@ -1,9 +1,5 @@
 /** Source of truth for the dictionary shape: every other locale must match this type. */
 export const en = {
-  meta: {
-    title: "Facundo Farneda | Developer portfolio",
-    description: "Portfolio of Facundo Farneda: projects, skills and experience.",
-  },
   skipLink: "Skip to content",
   brand: "Facundo Farneda",
   nav: {

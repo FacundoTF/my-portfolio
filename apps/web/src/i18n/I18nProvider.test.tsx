@@ -1,3 +1,4 @@
+import { SITE_META } from "@portfolio/shared";
 import { act, render, renderHook, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
@@ -38,15 +39,15 @@ describe("I18nProvider", () => {
     visit("/es#skills");
     const { result } = renderHook(useI18n, { wrapper });
     expect(document.documentElement.lang).toBe("es");
-    expect(document.title).toBe(dictionaries.es.meta.title);
+    expect(document.title).toBe(SITE_META.es.title);
 
     act(() => result.current.switchLocale("en"));
 
     expect(result.current.locale).toBe("en");
     expect(location.pathname + location.hash).toBe("/en#skills");
     expect(document.documentElement.lang).toBe("en");
-    expect(document.title).toBe(dictionaries.en.meta.title);
-    expect(metaDescription()).toBe(dictionaries.en.meta.description);
+    expect(document.title).toBe(SITE_META.en.title);
+    expect(metaDescription()).toBe(SITE_META.en.description);
   });
 
   it("follows back/forward navigation", async () => {

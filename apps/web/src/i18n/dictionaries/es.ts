@@ -1,10 +1,6 @@
 import type { Dictionary } from "./en.ts";
 
 export const es: Dictionary = {
-  meta: {
-    title: "Facundo Farneda | Portafolio de desarrollo",
-    description: "Portafolio de Facundo Farneda: proyectos, habilidades y experiencia.",
-  },
   skipLink: "Saltar al contenido",
   brand: "Facundo Farneda",
   nav: {
