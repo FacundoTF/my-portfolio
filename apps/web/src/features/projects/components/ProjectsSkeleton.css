@@ -1,0 +1,35 @@
+.skeleton {
+  display: grid;
+  gap: var(--space-3);
+  height: calc(100% - 2 * var(--pixel));
+  min-height: 9rem;
+  align-content: start;
+}
+
+.skeleton__bar {
+  display: block;
+  height: var(--space-3);
+  background: var(--color-text-muted);
+  opacity: 0.35;
+  animation: skeleton-blink 1.2s steps(2, jump-none) infinite;
+}
+
+.skeleton__bar--title {
+  width: 60%;
+}
+
+.skeleton__bar--short {
+  width: 40%;
+}
+
+@keyframes skeleton-blink {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton__bar {
+    animation: none;
+  }
+}

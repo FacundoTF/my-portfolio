@@ -1,5 +1,6 @@
 import { ExperienceSection } from "../features/experience/ExperienceSection.tsx";
 import { HeroSection } from "../features/hero/HeroSection.tsx";
+import { ProjectsSection } from "../features/projects/ProjectsSection.tsx";
 import { SkillsSection } from "../features/skills/SkillsSection.tsx";
 import { useI18n } from "../i18n/index.ts";
 import { Section } from "../ui/index.ts";
@@ -8,7 +9,7 @@ import { Header } from "./Header.tsx";
 import "./app.css";
 
 /** Stands in for a section whose feature has not been built yet. */
-function PlaceholderSection({ id }: { id: "projects" | "contact" }) {
+function PlaceholderSection({ id }: { id: "contact" }) {
   const { t } = useI18n();
   return (
     <Section id={id} heading={t.sections[id].heading}>
@@ -25,7 +26,7 @@ export function AppShell() {
       <Header />
       <main id="main" className="site-main">
         <HeroSection />
-        <PlaceholderSection id="projects" />
+        <ProjectsSection />
         <SkillsSection />
         <ExperienceSection />
         <PlaceholderSection id="contact" />

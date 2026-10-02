@@ -31,3 +31,21 @@ export function stubBrowserLanguages(languages: string[]): void {
 export function visit(url: string): void {
   history.replaceState(null, "", url);
 }
+
+export function jsonResponse(body: unknown, init: ResponseInit = {}): Response {
+  return new Response(JSON.stringify(body), {
+    ...init,
+    headers: { "Content-Type": "application/json", ...init.headers },
+  });
+}
+
+type FetchHandler = (url: string, init?: RequestInit) => Response | Promise<Response>;
+
+/** Replaces `fetch`; the returned mock records every call as `[url, init]`. */
+export function stubFetch(handler: FetchHandler) {
+  const mock = vi.fn((input: RequestInfo | URL, init?: RequestInit) =>
+    Promise.resolve(handler(String(input), init))
+  );
+  vi.stubGlobal("fetch", mock);
+  return mock;
+}

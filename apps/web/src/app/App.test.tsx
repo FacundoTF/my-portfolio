@@ -1,10 +1,15 @@
 import { render, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 import { dictionaries } from "../i18n/dictionaries/index.ts";
-import { stubSystemTheme, visit } from "../test/helpers.ts";
+import { jsonResponse, stubFetch, stubSystemTheme, visit } from "../test/helpers.ts";
 import { App } from "./App.tsx";
 import { SECTION_IDS } from "./sections.ts";
+
+// The projects section fetches on mount; no test here is about its data.
+beforeEach(() => {
+  stubFetch(() => jsonResponse({ projects: [] }));
+});
 
 describe.each(["es", "en"] as const)("App shell (%s)", (locale) => {
   const t = dictionaries[locale];

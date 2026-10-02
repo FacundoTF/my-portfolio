@@ -1,0 +1,23 @@
+.project {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  height: calc(100% - 2 * var(--pixel));
+}
+
+.project__empty {
+  color: var(--color-text-muted);
+}
+
+.project__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  color: var(--color-text-muted);
+}
+
+.project__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
