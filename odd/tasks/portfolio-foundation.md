@@ -1,0 +1,99 @@
+# Feature: portfolio-foundation
+
+## Objective
+
+Build a bilingual (es/en) pixel-art personal portfolio: React SPA served by an Oak API on Deno,
+deployed as a single Deno Deploy app on a `*.deno.dev` subdomain.
+
+## Problem / Why
+
+The owner needs a portfolio that showcases projects (pulled live from GitHub), skills, experience,
+and a working contact form. The codebase itself is part of the showcase, so it follows Hexagonal +
+Screaming Architecture on the backend and feature-based structure with atomic design and
+container/presentational split on the frontend.
+
+## Scope
+
+- Monorepo with Deno workspaces: `apps/api` (Oak), `apps/web` (Vite + React + TS), `packages/shared`
+  (Zod schemas and shared types).
+- Sections: hero, projects, skills, experience, contact.
+- Contact: `POST /api/contact` sends email through Resend to `facundo.farneda@proton.me`; honeypot
+  plus per-IP rate limit in Deno KV; no captcha.
+- Projects: `GET /api/projects` reads public repos filtered by a GitHub topic, uses a server-side
+  token, caches in Deno KV (~1h TTL), and applies local per-language description overrides.
+- i18n: routes `/es` and `/en`; `/` redirects by `Accept-Language`; Oak injects `lang` and meta/OG
+  tags into the HTML; custom typed dictionaries.
+- Styling: plain CSS, light/dark theme (system default plus persisted toggle), pixel-art look, Press
+  Start 2P headings and VT323 body, provisional CSS/SVG art.
+- Motion: `motion/react` with stepped transitions, respecting `prefers-reduced-motion`.
+- Quality: TypeScript, SEO/OG, tests (deno test, Vitest + Testing Library, Playwright + axe), CI.
+
+## Out of scope
+
+Analytics, captcha, blog, CMS, custom domain.
+
+## Constraints
+
+- Generated artifacts (code, comments, UI copy keys, docs, commits) in English; UI copy in es/en.
+- Backend layering: `domain` imports nothing; `application` depends on `domain` and ports;
+  `infrastructure` implements ports; `main.ts` is the only composition root (manual DI).
+- Secrets only through env vars (`RESEND_API_KEY`, `GITHUB_TOKEN`, ...), validated at startup; never
+  committed.
+- Conventional commits, no AI attribution.
+
+## TDD
+
+- Mode: **off**. Source: no project or session TDD configuration and no explicit user choice.
+  Ordinary functional checks still run per task.
+- Runners: `deno test` (api, shared), Vitest via Deno (web), Playwright (e2e).
+
+## Delivery
+
+- Branch: `feat/portfolio-foundation`. No git remote configured yet.
+- Forecast: ~3,600 authored changed lines (exceeds the ~400-line delivery budget).
+- Strategy: `ask-on-risk` (default). Chain strategy: `feature-branch-chain` (user choice,
+  2026-10-02): each slice is a PR into `feat/portfolio-foundation`; one final PR from it into
+  `main`.
+- Planned slices: S1 = T1+T2 (workspace and API core), S2 = T3 (contact), S3 = T4 (projects), S4 =
+  T5 (web scaffold), S5 = T6 (static sections), S6 = T7 (dynamic sections), S7 = T8+T9 (integration,
+  e2e, CI, docs). Boundaries get confirmed against real commit sizes.
+
+## Tasks
+
+| ID | Task                                                                                                                                                                      | Route                                            | Status |
+| -- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ | ------ |
+| T1 | Workspace scaffold: root `deno.json` (workspace, tasks, fmt/lint), `.gitignore`, `.env.example`, `packages/shared` with Zod contact schema and `Project` type, plus tests | delegated (writer trigger: 2+ non-trivial files) | [x]    |
+| T2 | API core: env config validation, Oak app factory, error middleware, security headers, `/api/health`, plus tests                                                           | delegated                                        | [ ]    |
+| T3 | Contact feature: domain, `SendContactMessage` use case, ports, Resend adapter, KV rate limiter, honeypot, Oak router, plus tests with fakes                               | delegated                                        | [ ]    |
+| T4 | Projects feature: domain and overrides merge, `ListProjects` use case, GitHub source, KV cache, file overrides repo, Oak router, plus tests                               | delegated                                        | [ ]    |
+| T5 | Web scaffold: Vite + React + TS on Deno, `/es` and `/en` routing, typed i18n, theme (light/dark), pixel-art base CSS and fonts, Vitest setup, dev proxy to API            | delegated                                        | [ ]    |
+| T6 | Web static sections: `ui/` atoms, hero, skills, experience with es/en content, stepped motion and reduced motion, plus tests                                              | delegated                                        | [ ]    |
+| T7 | Web dynamic sections: projects (container hook + presentational list) and contact form (shared Zod validation, honeypot, states), plus tests                              | delegated                                        | [ ]    |
+| T8 | Integration: Oak serves `web/dist`, `/` language redirect, `lang` and meta/OG injection, production build task, plus tests                                                | delegated                                        | [ ]    |
+| T9 | E2E (Playwright + axe), GitHub Actions CI (fmt, lint, check, test), README with setup and deploy steps                                                                    | delegated                                        | [ ]    |
+
+## Acceptance criteria
+
+- `deno task check`, `deno task test` and `deno task build` succeed from the repo root.
+- `/` redirects to `/es` or `/en`; both render all five sections with the correct `lang` and meta
+  tags.
+- The contact form validates on the client and server, rejects honeypot submissions, rate-limits per
+  IP, and sends through Resend.
+- Projects show only repos with the configured topic, with per-language descriptions.
+- Theme toggle persists; motion is disabled under `prefers-reduced-motion`; axe reports no serious
+  violations.
+
+## Progress / Evidence
+
+- T1: workspace scaffold and `@portfolio/shared` done. Verification: `deno task fmt` + `fmt:check`
+  ok (10 files), `deno task lint` ok (7 files), `deno task check` ok, `deno task test` ok (10
+  passed, 0 failed). Zod import: `npm:zod@^4.6.5` mapped as `zod` in `packages/shared/deno.json`.
+
+## Engram mirror
+
+Pending: the Engram MCP server is unavailable in this session (executable not found). Resync to
+topic `odd/portfolio-foundation/tasks` when available.
+
+## Next step
+
+T1 (delegated writer).

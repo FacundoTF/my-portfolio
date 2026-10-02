@@ -1,0 +1,9 @@
+{
+  "name": "@portfolio/shared",
+  "version": "0.1.0",
+  "exports": "./mod.ts",
+  "imports": {
+    "@std/assert": "jsr:@std/assert@^1.0.0",
+    "zod": "npm:zod@^4.6.5"
+  }
+}
