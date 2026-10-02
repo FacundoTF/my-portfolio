@@ -63,7 +63,7 @@ Analytics, captcha, blog, CMS, custom domain.
 | ID | Task                                                                                                                                                                      | Route                                            | Status |
 | -- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ | ------ |
 | T1 | Workspace scaffold: root `deno.json` (workspace, tasks, fmt/lint), `.gitignore`, `.env.example`, `packages/shared` with Zod contact schema and `Project` type, plus tests | delegated (writer trigger: 2+ non-trivial files) | [x]    |
-| T2 | API core: env config validation, Oak app factory, error middleware, security headers, `/api/health`, plus tests                                                           | delegated                                        | [ ]    |
+| T2 | API core: env config validation, Oak app factory, error middleware, security headers, `/api/health`, plus tests                                                           | delegated                                        | [x]    |
 | T3 | Contact feature: domain, `SendContactMessage` use case, ports, Resend adapter, KV rate limiter, honeypot, Oak router, plus tests with fakes                               | delegated                                        | [ ]    |
 | T4 | Projects feature: domain and overrides merge, `ListProjects` use case, GitHub source, KV cache, file overrides repo, Oak router, plus tests                               | delegated                                        | [ ]    |
 | T5 | Web scaffold: Vite + React + TS on Deno, `/es` and `/en` routing, typed i18n, theme (light/dark), pixel-art base CSS and fonts, Vitest setup, dev proxy to API            | delegated                                        | [ ]    |
@@ -88,6 +88,19 @@ Analytics, captcha, blog, CMS, custom domain.
 - T1: workspace scaffold and `@portfolio/shared` done. Verification: `deno task fmt` + `fmt:check`
   ok (10 files), `deno task lint` ok (7 files), `deno task check` ok, `deno task test` ok (10
   passed, 0 failed). Zod import: `npm:zod@^4.6.5` mapped as `zod` in `packages/shared/deno.json`.
+  Commit `4ff2bbb` (403 authored lines). Parent spot check: `deno task test` ok (10 passed). Review:
+  assessed medium (`.env.example` config change, slice budget reached); consent declined by user for
+  this candidate; medium tier closed by writer self-verification plus parent spot check. Next review
+  base: `4ff2bbb`. Local `.git/info/exclude` ignores the untracked `.atl/` tooling dir.
+- T2: API core done (`apps/api`, `@portfolio/api`). Verification: `deno task fmt` + `fmt:check` ok
+  (25 files), `deno task lint` ok (21 files), `deno task check` ok, `deno task test` ok (35 passed,
+  0 failed). Runtime harness with `APP_ENV=development` and no `.env`: `GET /api/health` returned
+  200 `{"status":"ok"}` with CSP, nosniff, referrer, permissions and COOP headers and no HSTS;
+  `GET /api/nope` returned 404 JSON `not_found`; `APP_ENV=production` with no variables exited 1
+  listing the three missing names. Deno KV enabled through root `"unstable": ["kv"]` (verified with
+  `Deno.openKv(":memory:")`). `deno test` needs no permission flags yet. `--env-file` with a missing
+  `.env` only warns, so `dev:api` uses it safely. Known gap: a wrong method on an existing API path
+  answers 404, not 405.
 
 ## Engram mirror
 
@@ -96,4 +109,4 @@ topic `odd/portfolio-foundation/tasks` when available.
 
 ## Next step
 
-T1 (delegated writer).
+T3 (delegated writer).
