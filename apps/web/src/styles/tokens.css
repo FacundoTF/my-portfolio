@@ -1,0 +1,51 @@
+/* Provisional palette: every colour pair used for text meets WCAG AA in both themes. */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #f4efe4;
+  --color-surface: #fffaf0;
+  --color-text: #1c1b2e;
+  --color-text-muted: #4a4a63;
+  --color-border: #1c1b2e;
+  --color-accent: #4d3bd1;
+  --color-on-accent: #ffffff;
+  --color-focus: #b00060;
+  --color-shadow: rgb(28 27 46 / 0.25);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #14121f;
+  --color-surface: #1e1b2e;
+  --color-text: #f1ecdf;
+  --color-text-muted: #b9b4cc;
+  --color-border: #f1ecdf;
+  --color-accent: #ffd166;
+  --color-on-accent: #14121f;
+  --color-focus: #ff8fc7;
+  --color-shadow: rgb(0 0 0 / 0.5);
+}
+
+:root {
+  --font-heading: "Press Start 2P", ui-monospace, monospace;
+  --font-body: "VT323", ui-monospace, monospace;
+
+  --pixel: 4px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+
+  --content-width: 64rem;
+
+  /* Stepped border: four hard-edged shadows draw a notched pixel frame without border-radius. */
+  --shadow-pixel-border:
+    0 calc(-1 * var(--pixel)) 0 0 var(--color-border),
+    0 var(--pixel) 0 0 var(--color-border),
+    calc(-1 * var(--pixel)) 0 0 0 var(--color-border),
+    var(--pixel) 0 0 0 var(--color-border);
+  --shadow-pixel-raised: var(--shadow-pixel-border), calc(2 * var(--pixel)) calc(2 * var(--pixel)) 0
+    0 var(--color-shadow);
+}

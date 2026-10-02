@@ -1,0 +1,29 @@
+.pixel-button {
+  margin: var(--pixel);
+  padding: var(--space-1) var(--space-3);
+  min-height: 44px;
+  border: 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-pixel-raised);
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.1s steps(2);
+}
+
+.pixel-button:hover {
+  transform: translate(calc(-1 * var(--pixel) / 2), calc(-1 * var(--pixel) / 2));
+}
+
+.pixel-button:active {
+  transform: translate(var(--pixel), var(--pixel));
+  box-shadow: var(--shadow-pixel-border);
+}
+
+.pixel-button[aria-pressed="true"],
+.pixel-button[aria-current="true"] {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}

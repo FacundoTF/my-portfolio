@@ -1,13 +1,24 @@
 {
-  "unstable": ["kv"],
-  "workspace": ["./apps/api", "./packages/shared"],
+  "unstable": [
+    "kv"
+  ],
+  "nodeModulesDir": "auto",
+  "workspace": [
+    "./apps/api",
+    "./apps/web",
+    "./packages/shared"
+  ],
   "tasks": {
     "fmt": "deno fmt",
     "fmt:check": "deno fmt --check",
     "lint": "deno lint",
     "check": "deno check .",
     "dev:api": "deno run --watch --allow-net --allow-env --env-file=.env apps/api/main.ts",
-    "test": "deno test"
+    "dev:web": "deno task --cwd apps/web dev",
+    "build:web": "deno task --cwd apps/web build",
+    "test": "deno task test:deno && deno task test:web",
+    "test:deno": "deno test",
+    "test:web": "deno task --cwd apps/web test"
   },
   "compilerOptions": {
     "strict": true,
@@ -32,7 +43,11 @@
     ]
   },
   "lint": {
-    "rules": { "tags": ["recommended"] },
+    "rules": {
+      "tags": [
+        "recommended"
+      ]
+    },
     "exclude": [
       ".atl",
       "**/node_modules",
@@ -41,6 +56,11 @@
       "**/coverage",
       "**/test-results",
       "**/playwright-report"
+    ]
+  },
+  "test": {
+    "exclude": [
+      "apps/web"
     ]
   }
 }

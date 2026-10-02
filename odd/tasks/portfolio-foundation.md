@@ -66,7 +66,7 @@ Analytics, captcha, blog, CMS, custom domain.
 | T2 | API core: env config validation, Oak app factory, error middleware, security headers, `/api/health`, plus tests                                                           | delegated                                        | [x]    |
 | T3 | Contact feature: domain, `SendContactMessage` use case, ports, Resend adapter, KV rate limiter, honeypot, Oak router, plus tests with fakes                               | delegated                                        | [x]    |
 | T4 | Projects feature: domain and overrides merge, `ListProjects` use case, GitHub source, KV cache, file overrides repo, Oak router, plus tests                               | delegated                                        | [x]    |
-| T5 | Web scaffold: Vite + React + TS on Deno, `/es` and `/en` routing, typed i18n, theme (light/dark), pixel-art base CSS and fonts, Vitest setup, dev proxy to API            | delegated                                        | [ ]    |
+| T5 | Web scaffold: Vite + React + TS on Deno, `/es` and `/en` routing, typed i18n, theme (light/dark), pixel-art base CSS and fonts, Vitest setup, dev proxy to API            | delegated                                        | [x]    |
 | T6 | Web static sections: `ui/` atoms, hero, skills, experience with es/en content, stepped motion and reduced motion, plus tests                                              | delegated                                        | [ ]    |
 | T7 | Web dynamic sections: projects (container hook + presentational list) and contact form (shared Zod validation, honeypot, states), plus tests                              | delegated                                        | [ ]    |
 | T8 | Integration: Oak serves `web/dist`, `/` language redirect, `lang` and meta/OG injection, production build task, plus tests                                                | delegated                                        | [ ]    |
@@ -151,7 +151,30 @@ Analytics, captcha, blog, CMS, custom domain.
   200 `{"projects":[]}`. Servers stopped, dev KV key cleared. Notes: Deno's local KV does not expire
   `expireIn` entries promptly, so the retention expiry is not unit-tested; `updatedAt` uses
   `pushed_at` with `updated_at` as fallback; GitHub `homepage` values that are not http(s) URLs are
-  dropped.
+  dropped. Commit `f88781a` (1248 lines). Parent spot check: `deno task test` ok (114 passed).
+  Review: assessed medium (`.env.example` config change); consent declined by user for this
+  candidate; closed by writer self-verification plus parent spot check. Next review base: `f88781a`.
+  Note: no repo of `FacundoTF` carries the `portfolio` topic yet, so the frontend must render an
+  empty state.
+- T5: web scaffold done (`apps/web`, `@portfolio/web`): Vite 8 + React 19 + TS, Vitest 5 + Testing
+  Library + jsdom, all run through Deno (`npm:` specifiers; no `package.json`). Root `deno.json` has
+  `"nodeModulesDir": "auto"` (ignored in member configs) and `apps/web` in the workspace. Vite and
+  Vitest resolve like Node, so `@portfolio/shared` is aliased to `packages/shared/mod.ts` in
+  `vite.config.ts`; `deno check` resolves it through the member import map. `cacheDir` is pinned to
+  the repo `node_modules/.vite` (a stray `~/package.json` made Vite cache under `~/node_modules`).
+  Root tasks: `dev:web`, `build:web`, `test:web`; `test` chains `test:deno` (`deno test`, web
+  excluded) and `test:web` (Vitest). `fmt`, `lint`, `check` cover the web app natively (TSX, CSS and
+  `*.css` imports type-check without extra config). Verification: `deno task fmt` + `fmt:check` ok
+  (101 files), `deno task lint` ok (84 files), `deno task check` ok, `deno task test` ok (114 Deno
+  passed + 38 Vitest passed in 6 files), `deno task build:web` ok (`apps/web/dist`: JS 304 kB / 93
+  kB gzip incl. zod via the shared barrel, CSS 5 kB, 4 self-hosted font files 6-18 kB, no inline
+  script, no `data:` URIs: `assetsInlineLimit: 0` keeps fonts under `font-src 'self'`). A missing
+  key in `es.ts` is a TS2741 type error (checked by hand). Runtime harness: `deno task dev:web`
+  served the shell at `/es` (HTML with `theme-init.js` in `<head>`) and `/api/health` through the
+  proxy returned the API's 200 `{"status":"ok"}` with its CSP; both processes stopped. Not verified:
+  real-browser rendering at 320 px (no browser installed; Playwright + axe arrive in T9). Dev `/`
+  redirect is client-side (`navigator.languages`), `/<unknown>` too; the theme flash is avoided by
+  `public/theme-init.js`.
 
 ## Engram mirror
 
@@ -160,4 +183,4 @@ topic `odd/portfolio-foundation/tasks` when available.
 
 ## Next step
 
-T5 (delegated writer): web scaffold.
+T6 (delegated writer): web static sections (`ui/` atoms, hero, skills, experience, stepped motion).

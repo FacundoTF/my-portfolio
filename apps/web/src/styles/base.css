@@ -1,0 +1,76 @@
+html {
+  background: var(--color-bg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  min-width: 320px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  /* VT323 renders small, so the body size is larger than the usual 16px. */
+  font-size: 1.5rem;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  font-size: clamp(1rem, 4.5vw + 0.25rem, 1.5rem);
+}
+
+h2 {
+  font-size: 1rem;
+}
+
+h3 {
+  font-size: 0.875rem;
+}
+
+a {
+  color: var(--color-accent);
+  text-underline-offset: var(--pixel);
+  text-decoration-thickness: 2px;
+}
+
+a:hover {
+  text-decoration-thickness: var(--pixel);
+}
+
+img {
+  image-rendering: pixelated;
+}
+
+:focus-visible {
+  outline: var(--pixel) solid var(--color-focus);
+  outline-offset: var(--pixel);
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

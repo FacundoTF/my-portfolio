@@ -1,0 +1,10 @@
+.section {
+  display: grid;
+  gap: var(--space-4);
+  padding-block: var(--space-6);
+  scroll-margin-top: var(--space-3);
+}
+
+.section + .section {
+  border-top: var(--pixel) dashed var(--color-border);
+}
