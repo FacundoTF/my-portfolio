@@ -68,7 +68,7 @@ Analytics, captcha, blog, CMS, custom domain.
 | T4 | Projects feature: domain and overrides merge, `ListProjects` use case, GitHub source, KV cache, file overrides repo, Oak router, plus tests                               | delegated                                        | [x]    |
 | T5 | Web scaffold: Vite + React + TS on Deno, `/es` and `/en` routing, typed i18n, theme (light/dark), pixel-art base CSS and fonts, Vitest setup, dev proxy to API            | delegated                                        | [x]    |
 | T6 | Web static sections: `ui/` atoms, hero, skills, experience with es/en content, stepped motion and reduced motion, plus tests                                              | delegated                                        | [x]    |
-| T7 | Web dynamic sections: projects (container hook + presentational list) and contact form (shared Zod validation, honeypot, states), plus tests                              | delegated                                        | [ ]    |
+| T7 | Web dynamic sections: projects (container hook + presentational list) and contact form (shared Zod validation, honeypot, states), plus tests                              | delegated                                        | [x]    |
 | T8 | Integration: Oak serves `web/dist`, `/` language redirect, `lang` and meta/OG injection, production build task, plus tests                                                | delegated                                        | [ ]    |
 | T9 | E2E (Playwright + axe), GitHub Actions CI (fmt, lint, check, test), README with setup and deploy steps                                                                    | delegated                                        | [ ]    |
 
@@ -194,7 +194,45 @@ Analytics, captcha, blog, CMS, custom domain.
   `domAnimation` (full `motion` cost +43 kB gzip, this +29 kB) and its own live
   `prefers-reduced-motion` hook because motion's `useReducedMotion` reads the query once per page
   and never updates; the reduced path renders a plain element with no transform or opacity; Vitest
-  setup stubs `IntersectionObserver` (motion's `whileInView` throws without it).
+  setup stubs `IntersectionObserver` (motion's `whileInView` throws without it). Commit `ce04b11`
+  (1243 authored lines excl. lockfile). Parent spot check: `deno task test` ok (114 Deno + 61
+  Vitest). Review: assessed medium (`apps/web/deno.json` config change); consent declined by user
+  for this candidate; closed by writer self-verification plus parent spot check. Next review base:
+  `ce04b11`.
+- T7: dynamic sections done, in two work-unit commits: `feat(web)` projects section (typed API
+  client `apps/web/src/api/client.ts`,
+  `features/projects/{useProjects.ts,ProjectsSection.tsx,components}`) and `feat(web)` contact form
+  (`features/contact/{validation.ts,useContactForm.ts,ContactSection.tsx,components}`); the shell no
+  longer has placeholders and the `sections.placeholder` key is gone. Client: `request<T>` parses
+  `ApiErrorBody` into `ApiError` (`status`, `code`, `details`, `retryAfterSeconds` from the body,
+  falling back to `Retry-After`), maps network failures to `network_error` (status 0), bad bodies to
+  `invalid_response`, and rethrows aborts untouched (`isAbortError`). `useProjects(locale)` aborts
+  the previous request on locale change or retry and ignores a response whose request was aborted
+  (pinned by a test that resolves the stale promise last). Projects states: busy skeleton (static
+  under reduced motion), `role="alert"` error with retry, empty state with a GitHub link (the real
+  state today). Contact: `useContactForm` validates with the shared `contactMessageSchema` (codes
+  stored, translated at render so a language switch re-translates), validates on submit and on blur
+  after the first attempt, clears an error as soon as it is fixed, moves focus to the first invalid
+  field (client or server issues), keeps one polite `role="status"` region for success and failure
+  (focused on success because the form unmounts), disables only the submit button while sending, and
+  posts the trimmed fields plus `website` only when the honeypot is filled. 429 shows minutes from
+  `retryAfterSeconds` (rounded up); 413, 5xx and network failures share one generic message.
+  Honeypot: unlabelled `input[name=website]` in an `aria-hidden` wrapper moved off-screen with CSS
+  (not `display: none`, so naive bots still see it), `tabIndex={-1}`, `autoComplete="off"`.
+  Verification: `deno task fmt` + `fmt:check` ok (174 files), `deno task lint` ok (144 files),
+  `deno task check` ok, `deno task test` ok (114 Deno passed + 111 Vitest passed in 21 files),
+  `deno task build:web` ok (JS 403 kB / 127 kB gzip, CSS 10 kB, fonts unchanged, no inline script,
+  no `data:` URIs in CSS). Runtime harness (API with
+  `APP_ENV=development GITHUB_USERNAME=FacundoTF` + `deno task dev:web`): through the Vite proxy
+  `GET /api/projects?lang=es` returned 200 `{"projects":[]}` and a valid `POST /api/contact`
+  returned 202 with the console mail logged; both processes stopped, ports free. Not verified:
+  real-browser rendering at 320 px, focus outlines and motion by eye (no browser installed); axe on
+  the unlabelled honeypot input (aria-hidden ancestor; if axe flags the `label` rule in T9, add an
+  `aria-label` to it). Notes: field-error limits ("2 characters", "100") are written in the
+  dictionaries and pinned to the shared constants by a test; the card date is UTC
+  `Intl.DateTimeFormat` with `dateStyle: "medium"`. Commits: projects 834 authored lines, contact
+  ~900 (incl. tests). Review: assessment and consent are the parent's. Next review base: pending the
+  parent's decision.
 
 ## Engram mirror
 
@@ -203,5 +241,5 @@ topic `odd/portfolio-foundation/tasks` when available.
 
 ## Next step
 
-T7 (delegated writer): web dynamic sections: projects (container hook + presentational list) and
-contact form.
+T8 (delegated writer): integration: Oak serves `web/dist`, `/` language redirect, `lang` and meta/OG
+injection, production build task, plus tests.

@@ -1,0 +1,26 @@
+.contact {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 40rem;
+}
+
+.contact__notice:empty {
+  display: none;
+}
+
+.contact__notice {
+  padding: var(--space-2) var(--space-3);
+  box-shadow: var(--shadow-pixel-border);
+}
+
+.contact__notice[data-status="error"] {
+  color: var(--color-focus);
+}
+
+.contact__notice:focus {
+  outline: none;
+}
+
+.contact__notice:focus-visible {
+  outline: var(--pixel) solid var(--color-focus);
+}
