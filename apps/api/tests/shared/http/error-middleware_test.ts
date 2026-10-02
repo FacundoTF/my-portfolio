@@ -8,7 +8,11 @@ import type { Logger } from "../../../src/shared/http/logger.ts";
 
 function recordingLogger() {
   const errors: unknown[] = [];
-  const logger: Logger = { info: () => {}, error: (_message, error) => errors.push(error) };
+  const logger: Logger = {
+    info: () => {},
+    warn: () => {},
+    error: (_message, error) => errors.push(error),
+  };
   return { logger, errors };
 }
 
@@ -112,7 +116,11 @@ Deno.test("logs 5xx AppErrors with their cause and keeps 4xx silent", async () =
 
 Deno.test("includes method and path in the failure log line", async () => {
   const messages: string[] = [];
-  const logger: Logger = { info: () => {}, error: (message) => messages.push(message) };
+  const logger: Logger = {
+    info: () => {},
+    warn: () => {},
+    error: (message) => messages.push(message),
+  };
   const request = new Request("http://localhost/api/boom?x=1", { method: "PUT" });
 
   await respond(

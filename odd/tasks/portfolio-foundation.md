@@ -65,7 +65,7 @@ Analytics, captcha, blog, CMS, custom domain.
 | T1 | Workspace scaffold: root `deno.json` (workspace, tasks, fmt/lint), `.gitignore`, `.env.example`, `packages/shared` with Zod contact schema and `Project` type, plus tests | delegated (writer trigger: 2+ non-trivial files) | [x]    |
 | T2 | API core: env config validation, Oak app factory, error middleware, security headers, `/api/health`, plus tests                                                           | delegated                                        | [x]    |
 | T3 | Contact feature: domain, `SendContactMessage` use case, ports, Resend adapter, KV rate limiter, honeypot, Oak router, plus tests with fakes                               | delegated                                        | [x]    |
-| T4 | Projects feature: domain and overrides merge, `ListProjects` use case, GitHub source, KV cache, file overrides repo, Oak router, plus tests                               | delegated                                        | [ ]    |
+| T4 | Projects feature: domain and overrides merge, `ListProjects` use case, GitHub source, KV cache, file overrides repo, Oak router, plus tests                               | delegated                                        | [x]    |
 | T5 | Web scaffold: Vite + React + TS on Deno, `/es` and `/en` routing, typed i18n, theme (light/dark), pixel-art base CSS and fonts, Vitest setup, dev proxy to API            | delegated                                        | [ ]    |
 | T6 | Web static sections: `ui/` atoms, hero, skills, experience with es/en content, stepped motion and reduced motion, plus tests                                              | delegated                                        | [ ]    |
 | T7 | Web dynamic sections: projects (container hook + presentational list) and contact form (shared Zod validation, honeypot, states), plus tests                              | delegated                                        | [ ]    |
@@ -132,7 +132,26 @@ Analytics, captcha, blog, CMS, custom domain.
   middleware (Oak's `allowedMethods()` dropped because it runs after the 404 fallback has thrown);
   F3 raw `ZodError` is now a logged 500, routers convert their own validation failures; F4 new codes
   `bad_request`, `method_not_allowed`, `payload_too_large`, `unsupported_media_type`; F5 method and
-  path in failure logs; F6 logger tests fixed and `siteUrl` default derived from `PORT`.
+  path in failure logs; F6 logger tests fixed and `siteUrl` default derived from `PORT`. Commits
+  `b18bf23` (240 lines) and `21f6c8b` (1032 lines incl. ~46 doc). Parent spot check:
+  `deno task test` ok (74 passed). Review: slice `353c54d..21f6c8b` assessed medium (executable
+  change in `apps/api/main.ts`); consent declined by user for this candidate; closed by writer
+  self-verification plus parent spot check. Next review base: `21f6c8b`.
+- T4: projects feature done (`apps/api/src/projects/{domain,application,infrastructure}`,
+  `apps/api/content/{project-overrides.json,README.md}`, wiring in `main.ts`). `Logger` gained
+  `warn` for stale-on-error. Verification: `deno task fmt` + `fmt:check` ok (55 files),
+  `deno task
+  lint` ok (49 files), `deno task check` ok, `deno task test` ok (114 passed, 0
+  failed). Runtime harness (`APP_ENV=development GITHUB_USERNAME=FacundoTF`, no token, only
+  `--allow-net
+  --allow-env`): real GitHub call 200 in ~550 ms, then cached; `?lang=es`, `?lang=en`
+  and no `lang` returned 200 `{"projects":[]}` with `Cache-Control: public, max-age=300` (0
+  projects: none of the 5 repos of `FacundoTF` carries the `portfolio` topic yet); `?lang=xx` 400
+  `validation_error`; `POST` 405 with `Allow: GET, HEAD`. Without `GITHUB_USERNAME`: one info log,
+  200 `{"projects":[]}`. Servers stopped, dev KV key cleared. Notes: Deno's local KV does not expire
+  `expireIn` entries promptly, so the retention expiry is not unit-tested; `updatedAt` uses
+  `pushed_at` with `updated_at` as fallback; GitHub `homepage` values that are not http(s) URLs are
+  dropped.
 
 ## Engram mirror
 
@@ -141,4 +160,4 @@ topic `odd/portfolio-foundation/tasks` when available.
 
 ## Next step
 
-T4 (delegated writer): projects feature.
+T5 (delegated writer): web scaffold.

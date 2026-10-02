@@ -81,7 +81,7 @@ Deno.test("router failures go through the error middleware", async () => {
 
 Deno.test("logs each request through the provided logger", async () => {
   const lines: string[] = [];
-  const logger: Logger = { info: (line) => lines.push(line), error: () => {} };
+  const logger: Logger = { info: (line) => lines.push(line), warn: () => {}, error: () => {} };
   const app = createApp({ config, logger });
 
   await app.handle(new Request("http://localhost/api/health"));
