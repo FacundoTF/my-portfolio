@@ -316,7 +316,25 @@ Analytics, captcha, blog, CMS, custom domain.
     `DENO_SERVE_ADDRESS=tcp:127.0.0.1:9123` the server answered on 9123), which is the mechanism
     Deploy relies on, so no `PORT` handling is needed. Not verified: a real deployment and real
     Resend delivery. No server process left running, ports free. Commits: `test(e2e)` 436 added and
-    2 deleted lines (399 excl. lockfile), `ci` listed in the report.
+    2 deleted lines (399 excl. lockfile), `ci` listed in the report. Commits `2c7b606` (438 lines)
+    and `ff7caf4` (294 lines). Parent spot check: `deno task e2e` ok (54 passed, desktop +
+    mobile-320). Review: slice `fa5e3a1..ff7caf4` assessed high (shell in
+    `.github/workflows/ci.yml`); consent declined by user for this candidate; high tier closed by
+    writer self-verification plus an independent read-only verifier: PASS_WITH_NOTES (no blockers or
+    warnings; fmt:check, lint, check, test re-run green; workflow least-privilege, no injection
+    path, deploy key matches Deno Deploy docs).
+
+### Open follow-ups (non-blocking)
+
+- og:image plus `summary_large_image` once a share image exists.
+- Replace provisional hero/skills/experience content and avatar.
+- CI builds twice (explicit `Build` step plus the Playwright `webServer`); keep or drop the step.
+- Playwright `webServer.env` does not pin `WEB_DIST_DIR`, `CONTACT_*`, `GITHUB_TOPIC`; a developer's
+  shell values can leak into local e2e runs (CI unaffected).
+- Newer majors exist for `actions/checkout` and `actions/upload-artifact` (v7); optionally bump or
+  pin by SHA.
+- Confirm on first deploy that Deno Deploy routes traffic correctly (`/api/health`) and KV is
+  assigned.
 
 ## Engram mirror
 
