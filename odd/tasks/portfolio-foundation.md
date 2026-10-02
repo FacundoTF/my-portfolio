@@ -64,13 +64,25 @@ Analytics, captcha, blog, CMS, custom domain.
 | -- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ | ------ |
 | T1 | Workspace scaffold: root `deno.json` (workspace, tasks, fmt/lint), `.gitignore`, `.env.example`, `packages/shared` with Zod contact schema and `Project` type, plus tests | delegated (writer trigger: 2+ non-trivial files) | [x]    |
 | T2 | API core: env config validation, Oak app factory, error middleware, security headers, `/api/health`, plus tests                                                           | delegated                                        | [x]    |
-| T3 | Contact feature: domain, `SendContactMessage` use case, ports, Resend adapter, KV rate limiter, honeypot, Oak router, plus tests with fakes                               | delegated                                        | [ ]    |
+| T3 | Contact feature: domain, `SendContactMessage` use case, ports, Resend adapter, KV rate limiter, honeypot, Oak router, plus tests with fakes                               | delegated                                        | [x]    |
 | T4 | Projects feature: domain and overrides merge, `ListProjects` use case, GitHub source, KV cache, file overrides repo, Oak router, plus tests                               | delegated                                        | [ ]    |
 | T5 | Web scaffold: Vite + React + TS on Deno, `/es` and `/en` routing, typed i18n, theme (light/dark), pixel-art base CSS and fonts, Vitest setup, dev proxy to API            | delegated                                        | [ ]    |
 | T6 | Web static sections: `ui/` atoms, hero, skills, experience with es/en content, stepped motion and reduced motion, plus tests                                              | delegated                                        | [ ]    |
 | T7 | Web dynamic sections: projects (container hook + presentational list) and contact form (shared Zod validation, honeypot, states), plus tests                              | delegated                                        | [ ]    |
 | T8 | Integration: Oak serves `web/dist`, `/` language redirect, `lang` and meta/OG injection, production build task, plus tests                                                | delegated                                        | [ ]    |
 | T9 | E2E (Playwright + axe), GitHub Actions CI (fmt, lint, check, test), README with setup and deploy steps                                                                    | delegated                                        | [ ]    |
+
+### T2 review follow-ups (advisory, handled in T3)
+
+- F1 (R4): log `AppError`s with status >= 500 including `cause`; keep 4xx silent.
+- F2 (R3/R2): wrong method on an existing `/api` route must answer 405 with `Allow`, not 404; pin it
+  with a test.
+- F3 (R3): only request-validation Zod errors map to 400; any other `ZodError` is logged and
+  returns 500.
+- F4 (R2): stop labelling every Oak 4xx as `validation_error`; map 405/413/415 to explicit codes.
+- F5 (R4): include method and path in the unhandled-error log line.
+- F6 (R2/R3): rename the misleading logger test and test the env-based default logger; derive the
+  dev `siteUrl` default from `PORT`.
 
 ## Acceptance criteria
 
@@ -88,10 +100,11 @@ Analytics, captcha, blog, CMS, custom domain.
 - T1: workspace scaffold and `@portfolio/shared` done. Verification: `deno task fmt` + `fmt:check`
   ok (10 files), `deno task lint` ok (7 files), `deno task check` ok, `deno task test` ok (10
   passed, 0 failed). Zod import: `npm:zod@^4.6.5` mapped as `zod` in `packages/shared/deno.json`.
-  Commit `4ff2bbb` (403 authored lines). Parent spot check: `deno task test` ok (10 passed). Review:
-  assessed medium (`.env.example` config change, slice budget reached); consent declined by user for
-  this candidate; medium tier closed by writer self-verification plus parent spot check. Next review
-  base: `4ff2bbb`. Local `.git/info/exclude` ignores the untracked `.atl/` tooling dir.
+  Commit `86785c5` (403 authored lines; author rewritten from `4ff2bbb` to the GitHub email). Parent
+  spot check: `deno task test` ok (10 passed). Review: assessed medium (`.env.example` config
+  change, slice budget reached); consent declined by user for this candidate; medium tier closed by
+  writer self-verification plus parent spot check. Next review base: `86785c5`. Local
+  `.git/info/exclude` ignores the untracked `.atl/` tooling dir.
 - T2: API core done (`apps/api`, `@portfolio/api`). Verification: `deno task fmt` + `fmt:check` ok
   (25 files), `deno task lint` ok (21 files), `deno task check` ok, `deno task test` ok (35 passed,
   0 failed). Runtime harness with `APP_ENV=development` and no `.env`: `GET /api/health` returned
@@ -100,7 +113,26 @@ Analytics, captcha, blog, CMS, custom domain.
   listing the three missing names. Deno KV enabled through root `"unstable": ["kv"]` (verified with
   `Deno.openKv(":memory:")`). `deno test` needs no permission flags yet. `--env-file` with a missing
   `.env` only warns, so `dev:api` uses it safely. Known gap: a wrong method on an existing API path
-  answers 404, not 405.
+  answers 404, not 405. Commit `353c54d` (876 changed lines incl. 71 lock + 17 doc). Parent spot
+  check: `deno task test` ok (35 passed). Review: assessed high (security hot path
+  `security-headers.ts`); consent granted; native 4-lens review **approved** and acknowledged
+  (lineage `review-a3ca3e5b91babdbb`, authority burned). No blockers. Non-blocking advisory findings
+  folded into T3 as follow-ups F1–F6. Next review base: `353c54d`.
+- T3: contact feature done, in two work-unit commits: `fix(api)` for the T2 follow-ups F1-F6 and
+  `feat(contact)` for the endpoint (`apps/api/src/contact/{domain,application,infrastructure}`,
+  `src/shared/http/json-body.ts`, wiring in `main.ts`). Verification: `deno task fmt` + `fmt:check`
+  ok (39 files), `deno task lint` ok (39 files), `deno task check` ok, `deno task test` ok (74
+  passed, 0 failed). Runtime harness (`APP_ENV=development`, no `RESEND_API_KEY`,
+  `CONTACT_RATE_LIMIT_MAX=2`, only `--allow-net --allow-env`): valid POST 202 and the console mail
+  was logged; invalid body 400 with issue codes; honeypot 202 with no mail and an info log; third
+  valid POST 429 with `Retry-After: 3600`; `GET /api/contact` 405 with `Allow: POST`; wrong content
+  type 415. Server stopped, no process left. Deno KV needs no extra permission flags and its local
+  database lives under `DENO_DIR` (outside the repo), so dev rate-limit state survives restarts.
+  Follow-ups: F1 5xx `AppError`s logged with `cause`; F2 405 plus `Allow` from a single fallback
+  middleware (Oak's `allowedMethods()` dropped because it runs after the 404 fallback has thrown);
+  F3 raw `ZodError` is now a logged 500, routers convert their own validation failures; F4 new codes
+  `bad_request`, `method_not_allowed`, `payload_too_large`, `unsupported_media_type`; F5 method and
+  path in failure logs; F6 logger tests fixed and `siteUrl` default derived from `PORT`.
 
 ## Engram mirror
 
@@ -109,4 +141,4 @@ topic `odd/portfolio-foundation/tasks` when available.
 
 ## Next step
 
-T3 (delegated writer).
+T4 (delegated writer): projects feature.
