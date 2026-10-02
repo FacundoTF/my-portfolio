@@ -32,6 +32,14 @@ Deno.test("loadConfig applies development defaults for an empty environment", ()
   });
 });
 
+Deno.test("loadConfig derives the default siteUrl from PORT", () => {
+  assertEquals(loadConfig({ PORT: "9000" }).siteUrl, "http://localhost:9000");
+  assertEquals(
+    loadConfig({ PORT: "9000", SITE_URL: "https://portfolio.deno.dev" }).siteUrl,
+    "https://portfolio.deno.dev",
+  );
+});
+
 Deno.test("loadConfig returns a deeply frozen config", () => {
   const config = loadConfig({});
 

@@ -1,4 +1,4 @@
-import { Application, type Middleware } from "@oak/oak";
+import { Application, type ErrorStatus, type Middleware } from "@oak/oak";
 import type { ApiErrorBody } from "@portfolio/shared";
 import { contactMessageSchema } from "@portfolio/shared";
 import { assert, assertEquals } from "@std/assert";
@@ -46,20 +46,94 @@ Deno.test("AppError honours an explicit status and omits absent details", async 
   assertEquals(body, { error: { code: "upstream_error", message: "GitHub unavailable" } });
 });
 
-Deno.test("maps Zod errors to 400 validation_error with issue codes", async () => {
+Deno.test("maps a request-validation AppError to 400 with issue codes", async () => {
   const { response, body } = await respond(() => {
-    contactMessageSchema.parse({ name: "A", email: "nope", message: "short" });
+    throw new AppError("validation_error", "Request validation failed", {
+      details: { issues: [{ path: "name", code: "name_too_short" }] },
+    });
   });
 
   assertEquals(response.status, 400);
   assertEquals(body.error.code, "validation_error");
-  assertEquals(body.error.details, {
-    issues: [
-      { path: "name", code: "name_too_short" },
-      { path: "email", code: "email_invalid" },
-      { path: "message", code: "message_too_short" },
-    ],
+  assertEquals(body.error.details, { issues: [{ path: "name", code: "name_too_short" }] });
+});
+
+Deno.test("treats a raw ZodError as an internal error and does not leak its paths", async () => {
+  const { logger, errors } = recordingLogger();
+
+  const { response, body } = await respond(
+    () => {
+      contactMessageSchema.parse({ name: "A", email: "nope", message: "short" });
+    },
+    undefined,
+    logger,
+  );
+
+  assertEquals(response.status, 500);
+  assertEquals(body, { error: { code: "internal_error", message: "Internal server error" } });
+  assertEquals(errors.length, 1);
+});
+
+Deno.test("adds Retry-After for rate_limited errors", async () => {
+  const { response, body } = await respond(() => {
+    throw new AppError("rate_limited", "Too many requests", { details: { retryAfterSeconds: 42 } });
   });
+
+  assertEquals(response.status, 429);
+  assertEquals(response.headers.get("retry-after"), "42");
+  assertEquals(body.error.details, { retryAfterSeconds: 42 });
+});
+
+Deno.test("logs 5xx AppErrors with their cause and keeps 4xx silent", async () => {
+  const { logger, errors } = recordingLogger();
+  const cause = new Error("provider timeout");
+
+  await respond(
+    () => {
+      throw new AppError("upstream_error", "Mail provider failed", { cause });
+    },
+    undefined,
+    logger,
+  );
+
+  assertEquals(errors.length, 1);
+  assertEquals((errors[0] as AppError).cause, cause);
+
+  await respond(
+    () => {
+      throw new AppError("rate_limited", "Too many requests");
+    },
+    undefined,
+    logger,
+  );
+
+  assertEquals(errors.length, 1);
+});
+
+Deno.test("includes method and path in the failure log line", async () => {
+  const messages: string[] = [];
+  const logger: Logger = { info: () => {}, error: (message) => messages.push(message) };
+  const request = new Request("http://localhost/api/boom?x=1", { method: "PUT" });
+
+  await respond(
+    () => {
+      throw new Error("boom");
+    },
+    request,
+    logger,
+  );
+  await respond(
+    () => {
+      throw new AppError("upstream_error", "x");
+    },
+    request,
+    logger,
+  );
+
+  assertEquals(messages, [
+    "Unhandled error: PUT /api/boom",
+    "Request failed: PUT /api/boom",
+  ]);
 });
 
 Deno.test("maps malformed JSON bodies to 400", async () => {
@@ -74,7 +148,24 @@ Deno.test("maps malformed JSON bodies to 400", async () => {
   }, request);
 
   assertEquals(response.status, 400);
-  assertEquals(body.error.code, "validation_error");
+  assertEquals(body.error.code, "bad_request");
+});
+
+Deno.test("maps Oak HTTP errors to explicit codes", async () => {
+  const expected: Array<[ErrorStatus, string]> = [
+    [400, "bad_request"],
+    [404, "not_found"],
+    [405, "method_not_allowed"],
+    [413, "payload_too_large"],
+    [415, "unsupported_media_type"],
+    [418, "bad_request"],
+  ];
+
+  for (const [status, code] of expected) {
+    const { response, body } = await respond((ctx) => ctx.throw(status));
+    assertEquals(response.status, status);
+    assertEquals(body.error.code, code, String(status));
+  }
 });
 
 Deno.test("maps unknown errors to a generic 500 and logs the original", async () => {

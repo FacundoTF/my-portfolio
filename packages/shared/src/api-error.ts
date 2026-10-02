@@ -1,5 +1,9 @@
 export type ApiErrorCode =
   | "validation_error"
+  | "bad_request"
+  | "method_not_allowed"
+  | "payload_too_large"
+  | "unsupported_media_type"
   | "spam_detected"
   | "rate_limited"
   | "not_found"

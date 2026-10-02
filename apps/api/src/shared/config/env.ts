@@ -36,7 +36,6 @@ export class ConfigError extends Error {
 
 const DEFAULT_TO_EMAIL = "facundo.farneda@proton.me";
 const DEFAULT_FROM_EMAIL = "Portfolio <onboarding@resend.dev>";
-const DEFAULT_SITE_URL = "http://localhost:8000";
 
 const positiveInteger = (max = Number.MAX_SAFE_INTEGER) => {
   const message = max === Number.MAX_SAFE_INTEGER
@@ -114,7 +113,7 @@ export function loadConfig(env: Record<string, string | undefined>): Config {
   return Object.freeze({
     appEnv: v.APP_ENV,
     port: v.PORT,
-    siteUrl: v.SITE_URL ?? DEFAULT_SITE_URL,
+    siteUrl: v.SITE_URL ?? `http://localhost:${v.PORT}`,
     contact: Object.freeze({
       resendApiKey: v.RESEND_API_KEY ?? null,
       toEmail: v.CONTACT_TO_EMAIL,

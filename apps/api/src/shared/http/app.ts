@@ -1,4 +1,4 @@
-import { Application, Router } from "@oak/oak";
+import { Application, Router, type RouterContext } from "@oak/oak";
 import type { Config } from "../config/env.ts";
 import { AppError } from "../errors.ts";
 import { errorMiddleware } from "./error-middleware.ts";
@@ -29,16 +29,23 @@ export function createApp({ config, routers = [], logger }: AppOptions): Applica
   app.use(errorMiddleware(log));
 
   for (const router of [healthRouter(), ...routers]) {
-    app.use(router.routes(), router.allowedMethods());
+    app.use(router.routes());
   }
 
-  // Unmatched API paths must answer with JSON, never fall through to the SPA.
+  // Reached only when no route handled the request. `ctx.matched` accumulates the routes whose
+  // path matched, so a non-empty set means the path exists but not for this method. Oak's own
+  // `allowedMethods()` is not used because it only runs after this fallback has already thrown.
   app.use(async (ctx, next) => {
     const { pathname } = ctx.request.url;
-    if (pathname === "/api" || pathname.startsWith("/api/")) {
-      throw new AppError("not_found", "Resource not found");
+    if (pathname !== "/api" && !pathname.startsWith("/api/")) return await next();
+    const allowed = new Set(
+      (ctx as RouterContext<string>).matched?.flatMap((route) => route.methods),
+    );
+    if (allowed.size > 0) {
+      ctx.response.headers.set("Allow", [...allowed].sort().join(", "));
+      throw new AppError("method_not_allowed", "Method not allowed");
     }
-    await next();
+    throw new AppError("not_found", "Resource not found");
   });
 
   // Extension point (T8): static file and SPA fallback middleware is registered here.

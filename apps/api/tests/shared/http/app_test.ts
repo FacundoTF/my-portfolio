@@ -33,6 +33,28 @@ Deno.test("unknown /api paths return a JSON not_found", async () => {
   }
 });
 
+Deno.test("answers 405 with Allow when the path exists for another method", async () => {
+  const router = new Router().post("/api/echo", (ctx) => {
+    ctx.response.body = { ok: true };
+  });
+  const app = createApp({ config, routers: [router] });
+
+  const cases: Array<[string, string, string]> = [
+    ["POST", "/api/health", "GET, HEAD"],
+    ["GET", "/api/echo", "POST"],
+    ["DELETE", "/api/echo", "POST"],
+  ];
+  for (const [method, path, allow] of cases) {
+    const response = await app.handle(new Request(`http://localhost${path}`, { method }));
+    assert(response);
+    const body = await response.json() as ApiErrorBody;
+
+    assertEquals(response.status, 405, `${method} ${path}`);
+    assertEquals(response.headers.get("allow"), allow, `${method} ${path}`);
+    assertEquals(body.error.code, "method_not_allowed");
+  }
+});
+
 Deno.test("mounts feature routers", async () => {
   const router = new Router().get("/api/ping", (ctx) => {
     ctx.response.body = { pong: true };
@@ -57,7 +79,7 @@ Deno.test("router failures go through the error middleware", async () => {
   });
 });
 
-Deno.test("logs requests unless the environment is test", async () => {
+Deno.test("logs each request through the provided logger", async () => {
   const lines: string[] = [];
   const logger: Logger = { info: (line) => lines.push(line), error: () => {} };
   const app = createApp({ config, logger });
@@ -66,4 +88,22 @@ Deno.test("logs requests unless the environment is test", async () => {
 
   assertEquals(lines.length, 1);
   assert(/^GET \/api\/health 200 \d+ms$/.test(lines[0]!));
+});
+
+async function capturedConsoleLines(appEnv: "development" | "test"): Promise<string[]> {
+  const lines: string[] = [];
+  const original = console.log;
+  console.log = (line: string) => lines.push(line);
+  try {
+    const app = createApp({ config: loadConfig({ APP_ENV: appEnv }) });
+    await app.handle(new Request("http://localhost/api/health"));
+  } finally {
+    console.log = original;
+  }
+  return lines;
+}
+
+Deno.test("defaults to the console logger outside test and to silence in test", async () => {
+  assertEquals((await capturedConsoleLines("development")).length, 1);
+  assertEquals(await capturedConsoleLines("test"), []);
 });

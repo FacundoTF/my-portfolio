@@ -2,6 +2,10 @@ import type { ApiErrorCode } from "@portfolio/shared";
 
 const DEFAULT_STATUS: Record<ApiErrorCode, number> = {
   validation_error: 400,
+  bad_request: 400,
+  method_not_allowed: 405,
+  payload_too_large: 413,
+  unsupported_media_type: 415,
   spam_detected: 400,
   rate_limited: 429,
   not_found: 404,
