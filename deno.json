@@ -13,11 +13,14 @@
     "fmt:check": "deno fmt --check",
     "lint": "deno lint",
     "check": "deno check .",
-    "dev:api": "deno run --watch --allow-net --allow-env --env-file=.env apps/api/main.ts",
+    "dev": "deno task dev:api & deno task dev:web",
+    "dev:api": "deno run --watch --allow-net --allow-env --allow-read=apps/web/dist --env-file=.env apps/api/main.ts",
     "dev:web": "deno task --cwd apps/web dev",
+    "build": "deno task build:web",
     "build:web": "deno task --cwd apps/web build",
+    "start": "deno run --allow-net --allow-env --allow-read=apps/web/dist apps/api/main.ts",
     "test": "deno task test:deno && deno task test:web",
-    "test:deno": "deno test",
+    "test:deno": "deno test --allow-read --allow-write",
     "test:web": "deno task --cwd apps/web test"
   },
   "compilerOptions": {

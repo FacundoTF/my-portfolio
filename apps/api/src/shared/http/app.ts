@@ -1,4 +1,4 @@
-import { Application, Router, type RouterContext } from "@oak/oak";
+import { Application, type Middleware, Router, type RouterContext } from "@oak/oak";
 import type { Config } from "../config/env.ts";
 import { AppError } from "../errors.ts";
 import { errorMiddleware } from "./error-middleware.ts";
@@ -12,6 +12,8 @@ export interface AppOptions {
   routers?: readonly Router[];
   /** Defaults to the console, or silence when `config.appEnv` is `test`. */
   logger?: Logger;
+  /** Serves everything outside `/api` (SPA, static files). Without it those paths answer 404. */
+  web?: Middleware;
 }
 
 function healthRouter(): Router {
@@ -20,7 +22,7 @@ function healthRouter(): Router {
   });
 }
 
-export function createApp({ config, routers = [], logger }: AppOptions): Application {
+export function createApp({ config, routers = [], logger, web }: AppOptions): Application {
   const log = logger ?? (config.appEnv === "test" ? silentLogger : consoleLogger);
   const app = new Application();
 
@@ -48,7 +50,7 @@ export function createApp({ config, routers = [], logger }: AppOptions): Applica
     throw new AppError("not_found", "Resource not found");
   });
 
-  // Extension point (T8): static file and SPA fallback middleware is registered here.
+  if (web) app.use(web);
 
   return app;
 }

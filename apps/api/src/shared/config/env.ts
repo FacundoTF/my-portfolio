@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { z } from "zod";
 
 export type AppEnv = "development" | "production" | "test";
@@ -7,6 +8,8 @@ export interface Config {
   readonly port: number;
   /** Public base URL without a trailing slash. */
   readonly siteUrl: string;
+  /** Directory with the built web app (`apps/web/dist` unless `WEB_DIST_DIR` says otherwise). */
+  readonly webDistDir: string;
   readonly contact: {
     readonly resendApiKey: string | null;
     readonly toEmail: string;
@@ -33,6 +36,9 @@ export class ConfigError extends Error {
     this.variables = [...problems.keys()];
   }
 }
+
+/** Resolved from this module, not the working directory: this file lives in apps/api/src/shared/config. */
+const DEFAULT_WEB_DIST_DIR = fileURLToPath(new URL("../../../../web/dist", import.meta.url));
 
 const DEFAULT_TO_EMAIL = "facundo.farneda@proton.me";
 const DEFAULT_FROM_EMAIL = "Portfolio <onboarding@resend.dev>";
@@ -62,6 +68,7 @@ const envSchema = z
       .url({ protocol: /^https?$/, error: "must be an http(s) URL" })
       .transform((url) => url.replace(/\/+$/, ""))
       .optional(),
+    WEB_DIST_DIR: text().optional(),
     RESEND_API_KEY: text().optional(),
     CONTACT_TO_EMAIL: z.email({ error: "must be an email address" }).default(
       DEFAULT_TO_EMAIL,
@@ -114,6 +121,7 @@ export function loadConfig(env: Record<string, string | undefined>): Config {
     appEnv: v.APP_ENV,
     port: v.PORT,
     siteUrl: v.SITE_URL ?? `http://localhost:${v.PORT}`,
+    webDistDir: v.WEB_DIST_DIR ?? DEFAULT_WEB_DIST_DIR,
     contact: Object.freeze({
       resendApiKey: v.RESEND_API_KEY ?? null,
       toEmail: v.CONTACT_TO_EMAIL,

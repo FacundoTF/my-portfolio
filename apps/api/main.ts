@@ -15,12 +15,20 @@ import { StaticOverridesRepository } from "./src/projects/infrastructure/static-
 import { ConfigError, loadConfig } from "./src/shared/config/env.ts";
 import { createApp } from "./src/shared/http/app.ts";
 import { consoleLogger as logger } from "./src/shared/http/logger.ts";
+import { loadWebMiddleware } from "./src/shared/http/web/web-middleware.ts";
 
 /** Composition root: the only place where adapters are chosen and wired to use cases. */
 async function main() {
   let config;
+  let web;
   try {
     config = loadConfig(Deno.env.toObject());
+    web = await loadWebMiddleware({
+      distDir: config.webDistDir,
+      siteUrl: config.siteUrl,
+      production: config.appEnv === "production",
+      logger,
+    });
   } catch (error) {
     if (error instanceof ConfigError) {
       console.error(error.message);
@@ -67,6 +75,7 @@ async function main() {
   const app = createApp({
     config,
     logger,
+    web,
     routers: [
       createContactRouter({ sendContactMessage, logger }),
       createProjectsRouter({ listProjects }),

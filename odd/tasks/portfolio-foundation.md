@@ -69,7 +69,7 @@ Analytics, captcha, blog, CMS, custom domain.
 | T5 | Web scaffold: Vite + React + TS on Deno, `/es` and `/en` routing, typed i18n, theme (light/dark), pixel-art base CSS and fonts, Vitest setup, dev proxy to API            | delegated                                        | [x]    |
 | T6 | Web static sections: `ui/` atoms, hero, skills, experience with es/en content, stepped motion and reduced motion, plus tests                                              | delegated                                        | [x]    |
 | T7 | Web dynamic sections: projects (container hook + presentational list) and contact form (shared Zod validation, honeypot, states), plus tests                              | delegated                                        | [x]    |
-| T8 | Integration: Oak serves `web/dist`, `/` language redirect, `lang` and meta/OG injection, production build task, plus tests                                                | delegated                                        | [ ]    |
+| T8 | Integration: Oak serves `web/dist`, `/` language redirect, `lang` and meta/OG injection, production build task, plus tests                                                | delegated                                        | [x]    |
 | T9 | E2E (Playwright + axe), GitHub Actions CI (fmt, lint, check, test), README with setup and deploy steps                                                                    | delegated                                        | [ ]    |
 
 ### T2 review follow-ups (advisory, handled in T3)
@@ -232,7 +232,47 @@ Analytics, captcha, blog, CMS, custom domain.
   dictionaries and pinned to the shared constants by a test; the card date is UTC
   `Intl.DateTimeFormat` with `dateStyle: "medium"`. Commits: projects 834 authored lines, contact
   ~900 (incl. tests). Review: assessment and consent are the parent's. Next review base: pending the
-  parent's decision.
+  parent's decision. Commits `3a03252` (834 lines) and `cdb52f6` (945 lines). Parent spot check:
+  `deno task test` ok (114 Deno + 111 Vitest). Review: slice `ce04b11..cdb52f6` assessed medium
+  (executable change in `apps/web/src/api/client.test.ts`); consent declined by user for this
+  candidate; closed by writer self-verification plus parent spot check. Next review base: `cdb52f6`.
+- T8: integration done, in two work-unit commits: `refactor(shared)` moves the localized title and
+  description to `SITE_META` (and `SITE_NAME`) in `packages/shared/src/site-meta.ts`; the web
+  dictionaries lost their `meta` key and `document-meta.ts` reads `SITE_META`, so server and client
+  share one source. `feat(api)` adds `apps/api/src/shared/http/web/` (`negotiate-locale`, `html`,
+  `locale-pages`, `static-files`, `site-files`, `not-found-page`, `web-middleware`), the optional
+  `web` middleware in `createApp` (mounted after the `/api` fallback), `WEB_DIST_DIR` in config and
+  `.env.example` (default resolved from `import.meta.url`, not the cwd) and the wiring in `main.ts`.
+  Behaviour: `/` answers 302 to `/es` or `/en` (q-values, query kept, `Vary: Accept-Language`,
+  `no-store`); `/es` and `/en` (optional trailing slash) serve `index.html` rendered once at startup
+  with `lang`, title, description, canonical, hreflang (es, en, x-default -> `/`), Open Graph and
+  Twitter `summary` tags, all escaped and no scripts; static files with `/assets/*` immutable and
+  the rest `max-age=3600`; `robots.txt` and `sitemap.xml` generated unless the build ships them;
+  anything else is a localized 404 HTML page; non-GET/HEAD outside `/api` is 405 with `Allow`. Path
+  safety: segments are decoded one by one and empty, dot-prefixed, separator-bearing, NUL or
+  undecodable segments plus the raw `index.html` are refused. A missing or unusable build is a
+  `ConfigError` (`WEB_DIST_DIR`) in production and a warning plus a plain 404 text in development.
+  Root tasks: `build` (= `build:web`), `start`
+  (`deno run --allow-net --allow-env
+  --allow-read=apps/web/dist apps/api/main.ts`, verified with a
+  scoped read, KV needs no flag), `dev` (`deno task dev:api & deno task dev:web`, stopped cleanly on
+  SIGINT with no orphans); `dev:api` gained `--allow-read=apps/web/dist`; `test:deno` now passes
+  `--allow-read
+  --allow-write` (fixture dist in a temp dir). Verification: `deno task fmt` +
+  `fmt:check` ok (187 files), `deno task lint` ok (157 files), `deno task check` ok,
+  `deno task test` ok (145 Deno passed + 111 Vitest passed in 21 files), `deno task build` ok.
+  Runtime harness (`APP_ENV=production`, dummy `RESEND_API_KEY`, `GITHUB_USERNAME=FacundoTF`,
+  `SITE_URL=https://example.deno.dev`, `deno task start`): `/` with `Accept-Language: es` -> 302
+  `/es?a=1`; `/es` -> 200 with the injected tags; `/assets/index-*.js` -> 200 + immutable;
+  `/robots.txt` and `/sitemap.xml` ok; `/nope` -> 404 HTML; `/api/health` -> 200; HSTS and CSP on
+  every response; HEAD returns headers with an empty body on the real server (Oak's `handle()` in
+  tests does not strip it); traversal, `.env`, `/assets/` and `/index.html` -> 404; server stopped.
+  Production start with an unreadable `WEB_DIST_DIR` exits 1 with the `ConfigError`. Deno Deploy
+  facts (docs): runtime runs with `--allow-all` and accepts no custom flags; `deno.json` may carry a
+  `deploy` key (`install`, `build`, `runtime.entrypoint`); T9 owns the config. Follow-ups: og:image
+  and `twitter:image` (switch the card to `summary_large_image`) once a share image asset exists;
+  confirm KV works on Deploy without `--unstable-kv`; confirm the listen port Deploy expects. Not
+  verified: real-browser rendering from the Oak-served SPA (Playwright arrives in T9).
 
 ## Engram mirror
 
@@ -241,5 +281,6 @@ topic `odd/portfolio-foundation/tasks` when available.
 
 ## Next step
 
-T8 (delegated writer): integration: Oak serves `web/dist`, `/` language redirect, `lang` and meta/OG
-injection, production build task, plus tests.
+T9 (delegated writer): E2E (Playwright + axe) against `deno task start`, GitHub Actions CI (fmt,
+lint, check, test, build), README with setup and Deno Deploy steps (`deploy` config in `deno.json`,
+env vars, KV, port).

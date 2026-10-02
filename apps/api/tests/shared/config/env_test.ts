@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { assert, assertEquals, assertInstanceOf, assertThrows } from "@std/assert";
 import { ConfigError, loadConfig } from "../../../src/shared/config/env.ts";
 
@@ -21,6 +22,7 @@ Deno.test("loadConfig applies development defaults for an empty environment", ()
     appEnv: "development",
     port: 8000,
     siteUrl: "http://localhost:8000",
+    webDistDir: fileURLToPath(new URL("../../../../web/dist", import.meta.url)),
     contact: {
       resendApiKey: null,
       toEmail: "facundo.farneda@proton.me",
@@ -144,4 +146,10 @@ Deno.test("loadConfig reports invalid values together with missing production va
     "RESEND_API_KEY",
     "SITE_URL",
   ]);
+});
+
+Deno.test("loadConfig defaults webDistDir to apps/web/dist and honours WEB_DIST_DIR", () => {
+  assert(loadConfig({}).webDistDir.replaceAll("\\", "/").endsWith("/apps/web/dist"));
+  assertEquals(loadConfig({ WEB_DIST_DIR: "/srv/web" }).webDistDir, "/srv/web");
+  assert(loadConfig({ WEB_DIST_DIR: "  " }).webDistDir.endsWith("dist"), "blank means unset");
 });
