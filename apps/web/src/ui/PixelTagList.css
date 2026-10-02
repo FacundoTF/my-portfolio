@@ -1,0 +1,16 @@
+.pixel-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.pixel-tag {
+  margin: var(--pixel);
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-pixel-border);
+  font-size: 1.25rem;
+  line-height: 1.2;
+}

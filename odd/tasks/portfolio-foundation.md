@@ -67,7 +67,7 @@ Analytics, captcha, blog, CMS, custom domain.
 | T3 | Contact feature: domain, `SendContactMessage` use case, ports, Resend adapter, KV rate limiter, honeypot, Oak router, plus tests with fakes                               | delegated                                        | [x]    |
 | T4 | Projects feature: domain and overrides merge, `ListProjects` use case, GitHub source, KV cache, file overrides repo, Oak router, plus tests                               | delegated                                        | [x]    |
 | T5 | Web scaffold: Vite + React + TS on Deno, `/es` and `/en` routing, typed i18n, theme (light/dark), pixel-art base CSS and fonts, Vitest setup, dev proxy to API            | delegated                                        | [x]    |
-| T6 | Web static sections: `ui/` atoms, hero, skills, experience with es/en content, stepped motion and reduced motion, plus tests                                              | delegated                                        | [ ]    |
+| T6 | Web static sections: `ui/` atoms, hero, skills, experience with es/en content, stepped motion and reduced motion, plus tests                                              | delegated                                        | [x]    |
 | T7 | Web dynamic sections: projects (container hook + presentational list) and contact form (shared Zod validation, honeypot, states), plus tests                              | delegated                                        | [ ]    |
 | T8 | Integration: Oak serves `web/dist`, `/` language redirect, `lang` and meta/OG injection, production build task, plus tests                                                | delegated                                        | [ ]    |
 | T9 | E2E (Playwright + axe), GitHub Actions CI (fmt, lint, check, test), README with setup and deploy steps                                                                    | delegated                                        | [ ]    |
@@ -174,7 +174,27 @@ Analytics, captcha, blog, CMS, custom domain.
   proxy returned the API's 200 `{"status":"ok"}` with its CSP; both processes stopped. Not verified:
   real-browser rendering at 320 px (no browser installed; Playwright + axe arrive in T9). Dev `/`
   redirect is client-side (`navigator.languages`), `/<unknown>` too; the theme flash is avoided by
-  `public/theme-init.js`.
+  `public/theme-init.js`. Commit `13e6bfc` (1235 authored lines excl. lockfile). Parent spot check:
+  `deno task test` ok (114 Deno + 38 Vitest). Review: assessed medium (`apps/web/deno.json` config
+  change); consent declined by user for this candidate; closed by writer self-verification plus
+  parent spot check. Next review base: `13e6bfc`.
+- T6: static sections done (`apps/web/src/features/{hero,skills,experience}`, new `ui/` atoms
+  `Reveal`, `PixelCard`, `PixelTagList`, `PixelLink`, `steppedEase`, `usePrefersReducedMotion`; the
+  shell now renders the three containers and keeps placeholders for projects and contact).
+  Provisional content lives in `features/<feature>/content/{en,es}.ts` (typed by `types.ts`, header
+  comment marks it as sample copy). New UI labels are in the dictionaries (`sections.hero.actions`,
+  `sections.skills.inventoryLabel`, `sections.experience.{logLabel,present,techLabel}`).
+  Verification: `deno task fmt` + `fmt:check` ok (146 files), `deno task lint` ok (122 files),
+  `deno task check` ok, `deno task test` ok (114 Deno passed + 61 Vitest passed in 16 files),
+  `deno task build:web` ok (JS 390 kB / 123 kB gzip, CSS 7.6 kB, no inline script, no `data:` URIs
+  in CSS or fonts). Runtime harness: `deno task dev:web` served `/es`, `/en` and the new feature
+  modules with 200; process stopped. Not verified: real-browser rendering at 320 px, contrast and
+  motion by eye (no browser installed; Playwright + axe arrive in T9). Notes: `motion@^13.4.6`
+  (14.0.0 is blocked by Deno's minimum dependency age); `Reveal` uses `LazyMotion` + `m` with
+  `domAnimation` (full `motion` cost +43 kB gzip, this +29 kB) and its own live
+  `prefers-reduced-motion` hook because motion's `useReducedMotion` reads the query once per page
+  and never updates; the reduced path renders a plain element with no transform or opacity; Vitest
+  setup stubs `IntersectionObserver` (motion's `whileInView` throws without it).
 
 ## Engram mirror
 
@@ -183,4 +203,5 @@ topic `odd/portfolio-foundation/tasks` when available.
 
 ## Next step
 
-T6 (delegated writer): web static sections (`ui/` atoms, hero, skills, experience, stepped motion).
+T7 (delegated writer): web dynamic sections: projects (container hook + presentational list) and
+contact form.

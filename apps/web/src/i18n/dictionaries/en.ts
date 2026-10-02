@@ -10,10 +10,20 @@ export const en = {
     label: "Main navigation",
   },
   sections: {
-    hero: { nav: "Home", heading: "Hi, I'm Facundo" },
+    hero: {
+      nav: "Home",
+      heading: "Hi, I'm Facundo",
+      actions: { projects: "See my projects", contact: "Get in touch" },
+    },
     projects: { nav: "Projects", heading: "Projects" },
-    skills: { nav: "Skills", heading: "Skills" },
-    experience: { nav: "Experience", heading: "Experience" },
+    skills: { nav: "Skills", heading: "Skills", inventoryLabel: "Skills inventory" },
+    experience: {
+      nav: "Experience",
+      heading: "Experience",
+      logLabel: "Career quest log",
+      present: "Present",
+      techLabel: "Technologies",
+    },
     contact: { nav: "Contact", heading: "Contact" },
     placeholder: "Coming soon.",
   },

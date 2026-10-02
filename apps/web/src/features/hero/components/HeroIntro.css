@@ -1,0 +1,47 @@
+.hero-intro {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+}
+
+.hero-intro__name {
+  color: var(--color-text-muted);
+}
+
+.hero-intro__role {
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+
+.hero-intro__cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1em;
+  margin-left: var(--space-2);
+  vertical-align: text-bottom;
+  background: var(--color-accent);
+  animation: hero-cursor-blink 1s steps(1, end) infinite;
+}
+
+@keyframes hero-cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-intro__cursor {
+    animation: none;
+  }
+}
+
+.hero-intro__pitch {
+  max-width: 36rem;
+}
+
+.hero-intro__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}

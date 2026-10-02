@@ -1,0 +1,29 @@
+.pixel-avatar {
+  width: min(12rem, 60vw);
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.pixel-avatar__o {
+  fill: var(--color-border);
+}
+
+.pixel-avatar__h {
+  fill: #3b2a20;
+}
+
+.pixel-avatar__s {
+  fill: #f2c9a0;
+}
+
+.pixel-avatar__e {
+  fill: #1c1b2e;
+}
+
+.pixel-avatar__m {
+  fill: #b4533a;
+}
+
+.pixel-avatar__a {
+  fill: var(--color-accent);
+}

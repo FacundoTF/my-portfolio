@@ -1,0 +1,12 @@
+.skill-inventory {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-4);
+}
+
+.skill-bag {
+  display: grid;
+  gap: var(--space-3);
+  height: calc(100% - 2 * var(--pixel));
+  align-content: start;
+}

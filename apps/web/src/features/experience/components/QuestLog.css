@@ -1,0 +1,49 @@
+.quest-log {
+  display: grid;
+  gap: var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+
+/* The dashed rail and square marker form the timeline; the card sits to their right. */
+.quest-log__item {
+  position: relative;
+  padding-left: var(--space-5);
+  border-left: var(--pixel) dashed var(--color-border);
+}
+
+.quest-log__item::before {
+  content: "";
+  position: absolute;
+  top: var(--space-3);
+  left: calc(-2 * var(--pixel) - var(--pixel) / 2);
+  width: calc(3 * var(--pixel));
+  height: calc(3 * var(--pixel));
+  background: var(--color-accent);
+  box-shadow: var(--shadow-pixel-border);
+}
+
+.quest {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.quest__organisation {
+  font-size: 1.75rem;
+}
+
+.quest__period {
+  color: var(--color-text-muted);
+}
+
+.quest__highlights {
+  display: grid;
+  gap: var(--space-1);
+  padding-left: var(--space-4);
+}
+
+@media (max-width: 30rem) {
+  .quest-log__item {
+    padding-left: var(--space-4);
+  }
+}

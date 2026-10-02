@@ -24,6 +24,8 @@
     "npm:@types/react@^19.3.0": "19.3.0",
     "npm:@vitejs/plugin-react@^6.1.1": "6.1.1_vite@8.3.2",
     "npm:jsdom@^30.1.1": "30.1.1",
+    "npm:motion@*": "13.5.0_react@19.3.0_react-dom@19.3.0",
+    "npm:motion@^13.4.6": "13.5.0_react@19.3.0_react-dom@19.3.0",
     "npm:path-to-regexp@^6.3.0": "6.3.0",
     "npm:react-dom@^19.3.0": "19.3.0_react@19.3.0",
     "npm:react@^19.3.0": "19.3.0",
@@ -459,6 +461,20 @@
         "picomatch"
       ]
     },
+    "framer-motion@13.5.0_react@19.3.0_react-dom@19.3.0": {
+      "integrity": "sha512-5KDKvhGTKKEQPWl8xg2mZRC+pGsenooz9v+ar6BpoXcD1mae4wdhvjxLaK+3jvFbge0jk4C8JeIjIC8m98z7hg==",
+      "dependencies": [
+        "motion-dom",
+        "motion-utils",
+        "react",
+        "react-dom",
+        "tslib"
+      ],
+      "optionalPeers": [
+        "react",
+        "react-dom"
+      ]
+    },
     "fsevents@2.3.3": {
       "integrity": "sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==",
       "os": ["darwin"],
@@ -596,6 +612,28 @@
     },
     "min-indent@1.0.1": {
       "integrity": "sha512-I9jwMn07Sy/IwOj3zVkVik2JTvgpaykDZEigL6Rx6N9LbMywwUSMtxET+7lVoDLLd3O3IXwJwvuuns8UB/HeAg=="
+    },
+    "motion-dom@13.5.0": {
+      "integrity": "sha512-mSdelbdqc1LDi3m7RkYgnMgdys0qSDsNFpdf0Hjyf8U5Ln0AcjSeApKD4Q4Er3sBPFDzdLehDj4SLgwBf39poQ==",
+      "dependencies": [
+        "motion-utils"
+      ]
+    },
+    "motion-utils@13.5.0": {
+      "integrity": "sha512-Hqe/sqjIKliPZg8sVjWAkdySDPJNIeKH+euVkDOG8ri3DUUU7ZjndmHsGqEPz2iHpiyVaV5I22iguCMHU2he+Q=="
+    },
+    "motion@13.5.0_react@19.3.0_react-dom@19.3.0": {
+      "integrity": "sha512-W/Vj6RDg9f9yJoaS+ohRYtl1j3Rb86fOCCjzn3M3M10Dg7ap3M7sMUeQs9wTsLQwHHmhioYsJLRRRTXxvhtHDA==",
+      "dependencies": [
+        "framer-motion",
+        "react",
+        "react-dom",
+        "tslib"
+      ],
+      "optionalPeers": [
+        "react",
+        "react-dom"
+      ]
     },
     "nanoid@3.3.19": {
       "integrity": "sha512-Y2tUNy4ouw6tq5oDSKeQYGOyhkUBhNOcGV/02KC+6kd9eDGqdZd++mjMiIDilrBYvjEnCYvVtsuHCuP+okSfug==",
@@ -742,6 +780,9 @@
         "punycode"
       ]
     },
+    "tslib@2.8.1": {
+      "integrity": "sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w=="
+    },
     "undici@8.11.2": {
       "integrity": "sha512-u4UB2/IrKdU6lFxumHmmo1a3fCQO5tzQllRorfoRS63txhrB7xTpSn1PftwC4qEHkOaqP95fCWW4lJzwErwzhQ=="
     },
@@ -846,6 +887,7 @@
           "npm:@types/react@^19.3.0",
           "npm:@vitejs/plugin-react@^6.1.1",
           "npm:jsdom@^30.1.1",
+          "npm:motion@^13.4.6",
           "npm:react-dom@^19.3.0",
           "npm:react@^19.3.0",
           "npm:vite@^8.3.2",

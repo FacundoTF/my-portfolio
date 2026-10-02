@@ -11,10 +11,24 @@ export const es: Dictionary = {
     label: "Navegación principal",
   },
   sections: {
-    hero: { nav: "Inicio", heading: "Hola, soy Facundo" },
+    hero: {
+      nav: "Inicio",
+      heading: "Hola, soy Facundo",
+      actions: { projects: "Ver mis proyectos", contact: "Contáctame" },
+    },
     projects: { nav: "Proyectos", heading: "Proyectos" },
-    skills: { nav: "Habilidades", heading: "Habilidades" },
-    experience: { nav: "Experiencia", heading: "Experiencia" },
+    skills: {
+      nav: "Habilidades",
+      heading: "Habilidades",
+      inventoryLabel: "Inventario de habilidades",
+    },
+    experience: {
+      nav: "Experiencia",
+      heading: "Experiencia",
+      logLabel: "Registro de misiones profesionales",
+      present: "Actualidad",
+      techLabel: "Tecnologías",
+    },
     contact: { nav: "Contacto", heading: "Contacto" },
     placeholder: "Próximamente.",
   },

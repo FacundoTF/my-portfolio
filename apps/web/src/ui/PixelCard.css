@@ -1,0 +1,7 @@
+.pixel-card {
+  /* The frame is drawn outside the box, so the margin keeps it inside the layout. */
+  margin: var(--pixel);
+  padding: var(--space-3);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-pixel-raised);
+}

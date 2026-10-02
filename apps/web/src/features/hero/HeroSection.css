@@ -1,0 +1,15 @@
+.hero-layout {
+  display: grid;
+  gap: var(--space-5);
+  align-items: center;
+}
+
+.hero-layout__avatar {
+  justify-self: center;
+}
+
+@media (min-width: 48rem) {
+  .hero-layout {
+    grid-template-columns: 1fr auto;
+  }
+}

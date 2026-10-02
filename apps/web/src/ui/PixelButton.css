@@ -27,3 +27,16 @@
   background: var(--color-accent);
   color: var(--color-on-accent);
 }
+
+.pixel-button--link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.pixel-button--primary {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
