@@ -1,0 +1,9 @@
+{
+  "imports": {
+    "@axe-core/playwright": "npm:@axe-core/playwright@^4.11.0",
+    "@playwright/test": "npm:@playwright/test@^1.63.0"
+  },
+  "compilerOptions": {
+    "lib": ["deno.window", "dom", "dom.iterable"]
+  }
+}

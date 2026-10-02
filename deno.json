@@ -6,7 +6,8 @@
   "workspace": [
     "./apps/api",
     "./apps/web",
-    "./packages/shared"
+    "./packages/shared",
+    "./e2e"
   ],
   "tasks": {
     "fmt": "deno fmt",
@@ -21,7 +22,9 @@
     "start": "deno run --allow-net --allow-env --allow-read=apps/web/dist apps/api/main.ts",
     "test": "deno task test:deno && deno task test:web",
     "test:deno": "deno test --allow-read --allow-write",
-    "test:web": "deno task --cwd apps/web test"
+    "test:web": "deno task --cwd apps/web test",
+    "e2e": "deno run -A npm:playwright test --config e2e/playwright.config.ts",
+    "e2e:install": "deno run -A npm:playwright install chromium"
   },
   "compilerOptions": {
     "strict": true,
