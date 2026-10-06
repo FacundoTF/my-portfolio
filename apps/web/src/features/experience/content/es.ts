@@ -4,7 +4,7 @@ import type { ExperienceContent } from "./types.ts";
 export const es: ExperienceContent = {
   entries: [
     {
-      id: "EIV-Practicas",
+      id: "EIV-Internship",
       role: "Ingeniero en Sistemas Informáticos",
       organisation: "EIV Software SRL",
       start: { iso: "2025-08", label: "Agosto 2025" },

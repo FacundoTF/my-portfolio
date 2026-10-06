@@ -28,6 +28,8 @@ describe.each(["en", "es"] as const)("HeroSection (%s)", (locale) => {
     expect(within(section).getByText(content.pitch)).toBeInTheDocument();
     expect(within(section).getByRole("link", { name: t.sections.hero.actions.projects }))
       .toHaveAttribute("href", "#projects");
+    expect(within(section).getByRole("img", { name: content.name }))
+      .toHaveAttribute("src", "/avatar.jpg");
     expect(within(section).getByRole("link", { name: t.sections.hero.actions.contact }))
       .toHaveAttribute("href", "#contact");
   });
@@ -48,17 +50,11 @@ describe("hero components", () => {
     expect(screen.getByRole("link", { name: "Go" })).toHaveAttribute("href", "#go");
   });
 
-  it("hides the decorative avatar and cursor from assistive technology", () => {
+  it("hides the decorative cursor from assistive technology", () => {
     const { container } = render(
-      <>
-        <HeroIntro name="Ada" role="Engineer" pitch="Pitch" actions={[]} />
-      </>,
+      <HeroIntro name="Ada" role="Engineer" pitch="Pitch" actions={[]} />,
     );
 
-    const svg = container.querySelector("svg")!;
-    expect(svg).toHaveAttribute("aria-hidden", "true");
-    expect(svg).toHaveAttribute("shape-rendering", "crispEdges");
-    expect(screen.queryByRole("img")).not.toBeInTheDocument();
     expect(container.querySelector(".hero-intro__cursor")).toHaveAttribute("aria-hidden", "true");
   });
 });

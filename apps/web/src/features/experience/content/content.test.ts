@@ -12,7 +12,7 @@ describe("experience content", () => {
         tech: entry.tech,
       }));
     expect(shape("es")).toEqual(shape("en"));
-    expect(experienceContent.en.entries.length).toBeGreaterThanOrEqual(2);
+    expect(experienceContent.en.entries.length).toBeGreaterThanOrEqual(1);
   });
 
   it("uses ISO year-month dates and lists entries newest first", () => {

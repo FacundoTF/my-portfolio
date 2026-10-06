@@ -23,7 +23,7 @@ export function HeroSection() {
         <Reveal className="hero-layout__avatar">
           <img
             className="hero-layout__photo"
-            src="../../../public/avatar.jpg"
+            src="/avatar.jpg"
             alt="Facundo Tomás Farneda"
             width="220"
             height="220"

@@ -40,17 +40,6 @@ describe.each(["en", "es"] as const)("ExperienceSection (%s)", (locale) => {
       for (const tech of entry.tech) expect(item.getByText(tech)).toBeInTheDocument();
     });
   });
-
-  it("labels the open-ended current position with the localised word, not a date", () => {
-    visit(`/${locale}`);
-    render(
-      <I18nProvider>
-        <ExperienceSection />
-      </I18nProvider>,
-    );
-
-    expect(screen.getByText(t.present).closest("time")).toBeNull();
-  });
 });
 
 describe("QuestLog", () => {
@@ -76,5 +65,27 @@ describe("QuestLog", () => {
     expect(screen.getByText("Jan 2020")).toHaveAttribute("datetime", "2020-01");
     expect(screen.getByText("Feb 2021")).toHaveAttribute("datetime", "2021-02");
     expect(screen.queryByText("Now")).not.toBeInTheDocument();
+  });
+
+  it("labels an open-ended position with the present label, not a date", () => {
+    render(
+      <QuestLog
+        label="Log"
+        presentLabel="Now"
+        techLabel="Tech"
+        entries={[{
+          id: "e",
+          role: "Dev",
+          organisation: "Org",
+          start: { iso: "2020-01", label: "Jan 2020" },
+          end: null,
+          summary: "Summary",
+          highlights: [],
+          tech: [],
+        }]}
+      />,
+    );
+
+    expect(screen.getByText("Now").closest("time")).toBeNull();
   });
 });

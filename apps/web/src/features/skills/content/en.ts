@@ -14,6 +14,11 @@ export const en: SkillsContent = {
       skills: ["Java", "Deno", "Node.js", "SQL Server", "PostgreSQL", "Zod"],
     },
     {
+      id: "testing",
+      title: "Testing",
+      skills: ["JUnit", "Mockito", "Playwright", "React Testing Library", "Selenium"],
+    },
+    {
       id: "spring-eco",
       title: "Spring ecosystem",
       skills: ["Spring Boot", "Spring Data", "Spring Security"],
