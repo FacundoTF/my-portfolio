@@ -2,8 +2,8 @@
 import type { HeroContent } from "./types.ts";
 
 export const en: HeroContent = {
-  name: "Facundo Farneda",
-  role: "Full-stack developer",
+  name: "Facundo Tomás Farneda",
+  role: "Computer Systems Engineer",
   pitch:
-    "I build reliable web apps end to end, from typed APIs to accessible interfaces, with a taste for clean architecture and good tests.",
+    "I build reliable, scalable, and sustainable digital solutions end to end, leveraging the potential of AI with discernment and responsibility.",
 };

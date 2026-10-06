@@ -4,46 +4,19 @@ import type { ExperienceContent } from "./types.ts";
 export const es: ExperienceContent = {
   entries: [
     {
-      id: "northwind",
-      role: "Desarrollador full-stack",
-      organisation: "Northwind Labs",
-      start: { iso: "2023-03", label: "mar 2023" },
-      end: null,
+      id: "EIV-Practicas",
+      role: "Ingeniero en Sistemas Informáticos",
+      organisation: "EIV Software SRL",
+      start: { iso: "2025-08", label: "Agosto 2025" },
+      end: { iso: "2025-10", label: "Octubre 2025" },
       summary:
-        "Responsable de funcionalidades de la base de datos a la interfaz en un monorepo TypeScript para un SaaS de logística.",
+        "Entregué un medio de comunicación eficaz y seguro entre clientes y el área de soporte técnico",
       highlights: [
-        "Reduje un tercio el tiempo medio de carga dividiendo bundles y cacheando respuestas de la API.",
-        "Incorporé pruebas de contrato entre la API y el cliente React.",
-        "Acompañé a dos desarrolladores junior con sesiones semanales de pair programming.",
+        "Participé en la implementación de un portal de autogestión para clientes, facilitando el envío de tickets dirigidos al área de soporte técnico.",
+        "Integré interfaces frontend con servicios y endpoints REST para el manejo y envío seguro de datos de autenticación y formularios.",
+        "Apliqué control de versiones con Git, adhiriéndome a buenas prácticas de estructuración de código y diseño de sistemas.",
       ],
-      tech: ["TypeScript", "React", "Deno", "PostgreSQL"],
-    },
-    {
-      id: "pixel-forge",
-      role: "Desarrollador frontend",
-      organisation: "Pixel Forge Studio",
-      start: { iso: "2021-02", label: "feb 2021" },
-      end: { iso: "2023-02", label: "feb 2023" },
-      summary:
-        "Construí sitios de marketing interactivos y una biblioteca de componentes compartida para estudios de videojuegos.",
-      highlights: [
-        "Publiqué un sistema de diseño usado por cinco equipos de producto.",
-        "Llevé el puntaje de accesibilidad de Lighthouse por encima de 95 en todos los sitios públicos.",
-      ],
-      tech: ["React", "CSS", "Vite", "Storybook"],
-    },
-    {
-      id: "freelance",
-      role: "Desarrollador web freelance",
-      organisation: "Independiente",
-      start: { iso: "2019-06", label: "jun 2019" },
-      end: { iso: "2021-01", label: "ene 2021" },
-      summary: "Entregué sitios web y pequeñas herramientas internas para negocios locales.",
-      highlights: [
-        "Entregué una docena de proyectos para clientes, desde la primera reunión hasta el despliegue.",
-        "Automaticé reportes recurrentes y le ahorré a un cliente unas diez horas semanales.",
-      ],
-      tech: ["JavaScript", "Node.js", "SQLite"],
+      tech: ["TypeScript", "React", "Angular", "Java", "Spring Boot", "SQL Server", "Git"],
     },
   ],
 };

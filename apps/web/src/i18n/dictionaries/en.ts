@@ -1,7 +1,7 @@
 /** Source of truth for the dictionary shape: every other locale must match this type. */
 export const en = {
   skipLink: "Skip to content",
-  brand: "Facundo Farneda",
+  brand: "Facundo Tomás Farneda",
   nav: {
     label: "Main navigation",
   },

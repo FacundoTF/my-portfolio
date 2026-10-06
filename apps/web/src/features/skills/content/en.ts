@@ -6,22 +6,32 @@ export const en: SkillsContent = {
     {
       id: "frontend",
       title: "Frontend",
-      skills: ["TypeScript", "React", "HTML & CSS", "Vite", "Accessibility"],
+      skills: ["TypeScript", "React", "Angular", "Vite"],
     },
     {
       id: "backend",
       title: "Backend",
-      skills: ["Deno", "Node.js", "REST APIs", "PostgreSQL", "Zod"],
+      skills: ["Java", "Deno", "Node.js", "SQL Server", "PostgreSQL", "Zod"],
+    },
+    {
+      id: "spring-eco",
+      title: "Spring ecosystem",
+      skills: ["Spring Boot", "Spring Data", "Spring Security"],
     },
     {
       id: "tooling",
       title: "Tooling & DevOps",
-      skills: ["Git", "GitHub Actions", "Docker", "Linux", "Neovim"],
+      skills: ["Git", "GitHub Actions", "Docker", "Gentle-AI", "Claude Code", "Selenium"],
     },
     {
       id: "practices",
-      title: "Practices",
-      skills: ["Clean architecture", "Automated testing", "Code review", "Pair programming"],
+      title: "Good practices",
+      skills: [
+        "Clean architecture",
+        "Hexagonal architecture",
+        "Test-driven development",
+        "Design patterns",
+      ],
     },
   ],
 };

@@ -1,6 +1,6 @@
 import { useI18n } from "../../i18n/index.ts";
 import { Reveal, Section } from "../../ui/index.ts";
-import { HeroIntro, PixelAvatar } from "./components/index.ts";
+import { HeroIntro } from "./components/index.ts";
 import { heroContent } from "./content/index.ts";
 import "./HeroSection.css";
 
@@ -21,7 +21,13 @@ export function HeroSection() {
           ]}
         />
         <Reveal className="hero-layout__avatar">
-          <PixelAvatar />
+          <img
+            className="hero-layout__photo"
+            src="../../../public/avatar.jpg"
+            alt="Facundo Tomás Farneda"
+            width="220"
+            height="220"
+          />
         </Reveal>
       </div>
     </Section>

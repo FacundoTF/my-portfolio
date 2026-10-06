@@ -6,26 +6,36 @@ export const es: SkillsContent = {
     {
       id: "frontend",
       title: "Frontend",
-      skills: ["TypeScript", "React", "HTML y CSS", "Vite", "Accesibilidad"],
+      skills: ["TypeScript", "React", "Angular", "Vite"],
     },
     {
       id: "backend",
       title: "Backend",
-      skills: ["Deno", "Node.js", "APIs REST", "PostgreSQL", "Zod"],
+      skills: ["Java", "Deno", "Node.js", "SQL Server", "PostgreSQL", "Zod"],
+    },
+    {
+      id: "testing",
+      title: "Testing",
+      skills: ["JUnit", "Mockito", "Playwright", "React Testing Library", "Selenium"],
+    },
+    {
+      id: "spring-eco",
+      title: "Ecosistema Spring",
+      skills: ["Spring Boot", "Spring Data", "Spring Security"],
     },
     {
       id: "tooling",
       title: "Herramientas y DevOps",
-      skills: ["Git", "GitHub Actions", "Docker", "Linux", "Neovim"],
+      skills: ["Git", "GitHub Actions", "Docker", "Gentle-AI", "Claude Code", "Selenium"],
     },
     {
       id: "practices",
-      title: "Prácticas",
+      title: "Buenas prácticas",
       skills: [
         "Arquitectura limpia",
-        "Pruebas automatizadas",
-        "Revisión de código",
-        "Pair programming",
+        "Arquitectura hexagonal",
+        "Desarrollo guiado por pruebas (TDD)",
+        "Patrones de diseño",
       ],
     },
   ],

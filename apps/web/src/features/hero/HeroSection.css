@@ -8,6 +8,12 @@
   justify-self: center;
 }
 
+/* The accent token changes per theme, so the frame follows light/dark automatically. */
+.hero-layout__photo {
+  display: block;
+  border: calc(2 * var(--pixel)) solid var(--color-accent);
+}
+
 @media (min-width: 48rem) {
   .hero-layout {
     grid-template-columns: 1fr auto;

@@ -2,7 +2,7 @@ import type { Dictionary } from "./en.ts";
 
 export const es: Dictionary = {
   skipLink: "Saltar al contenido",
-  brand: "Facundo Farneda",
+  brand: "Facundo Tomás Farneda",
   nav: {
     label: "Navegación principal",
   },

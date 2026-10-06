@@ -4,7 +4,6 @@ import { dictionaries } from "../../i18n/dictionaries/index.ts";
 import { I18nProvider } from "../../i18n/index.ts";
 import { visit } from "../../test/helpers.ts";
 import { HeroIntro } from "./components/index.ts";
-import { PixelAvatar } from "./components/PixelAvatar.tsx";
 import { heroContent } from "./content/index.ts";
 import { HeroSection } from "./HeroSection.tsx";
 
@@ -52,7 +51,6 @@ describe("hero components", () => {
   it("hides the decorative avatar and cursor from assistive technology", () => {
     const { container } = render(
       <>
-        <PixelAvatar />
         <HeroIntro name="Ada" role="Engineer" pitch="Pitch" actions={[]} />
       </>,
     );
