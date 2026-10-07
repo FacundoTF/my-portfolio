@@ -41,6 +41,12 @@ export const en = {
       present: "Present",
       techLabel: "Technologies",
     },
+    education: { nav: "Education", heading: "Education", listLabel: "Degrees and studies" },
+    certifications: {
+      nav: "Certifications",
+      heading: "Certifications",
+      listLabel: "Certificates and exams",
+    },
     contact: {
       nav: "Contact",
       heading: "Contact",

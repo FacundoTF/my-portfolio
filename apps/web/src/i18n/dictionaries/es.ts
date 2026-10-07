@@ -46,6 +46,12 @@ export const es: Dictionary = {
       present: "Actualidad",
       techLabel: "Tecnologías",
     },
+    education: { nav: "Educación", heading: "Educación", listLabel: "Títulos y estudios" },
+    certifications: {
+      nav: "Certificaciones",
+      heading: "Certificaciones",
+      listLabel: "Certificados y exámenes",
+    },
     contact: {
       nav: "Contacto",
       heading: "Contacto",
