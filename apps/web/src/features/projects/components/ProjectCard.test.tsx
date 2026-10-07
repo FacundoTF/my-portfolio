@@ -9,8 +9,8 @@ const project: Project = {
   description: "A pixel-art portfolio.",
   url: "https://github.com/FacundoTF/pixel-portfolio",
   homepageUrl: "https://pixel.example.dev",
-  primaryLanguage: "TypeScript",
-  topics: ["portfolio", "react"],
+  languages: ["TypeScript", "CSS"],
+  topics: ["react"],
   stars: 12,
   updatedAt: "2026-03-05T10:00:00Z",
 };
@@ -28,16 +28,27 @@ function renderCard(locale: "en" | "es", overrides: Partial<Project> = {}) {
 describe.each(["en", "es"] as const)("ProjectCard (%s)", (locale) => {
   const labels = dictionaries[locale].sections.projects.card;
 
-  it("shows name, description, language and topics as chips, and stars", () => {
+  it("shows name, description, every language then the topics as chips, and stars", () => {
     renderCard(locale);
 
     expect(screen.getByRole("heading", { level: 3, name: project.name })).toBeInTheDocument();
     expect(screen.getByText(project.description!)).toBeInTheDocument();
     const chips = screen.getByRole("list", { name: labels.topics });
     expect(within(chips).getAllByRole("listitem").map((item) => item.textContent))
-      .toEqual(["TypeScript", "portfolio", "react"]);
+      .toEqual(["TypeScript", "CSS", "react"]);
     expect(screen.getByText(`${labels.stars}:`)).toBeInTheDocument();
     expect(screen.getByText(/12/)).toBeInTheDocument();
+  });
+
+  it("does not repeat a topic that matches a language, ignoring case", () => {
+    renderCard(locale, {
+      languages: ["TypeScript", "HTML"],
+      topics: ["typescript", "Deno", "deno"],
+    });
+
+    const chips = screen.getByRole("list", { name: labels.topics });
+    expect(within(chips).getAllByRole("listitem").map((item) => item.textContent))
+      .toEqual(["TypeScript", "HTML", "Deno"]);
   });
 
   it("falls back to a translated text when there is no description", () => {
@@ -63,8 +74,8 @@ describe.each(["en", "es"] as const)("ProjectCard (%s)", (locale) => {
     expect(site).toHaveAttribute("rel", "noopener noreferrer");
   });
 
-  it("omits the live-site link and the language chip when they are missing", () => {
-    renderCard(locale, { homepageUrl: null, primaryLanguage: null, topics: [] });
+  it("omits the live-site link and the chips when they are missing", () => {
+    renderCard(locale, { homepageUrl: null, languages: [], topics: [] });
 
     expect(screen.getAllByRole("link")).toHaveLength(1);
     expect(screen.queryByRole("list")).not.toBeInTheDocument();

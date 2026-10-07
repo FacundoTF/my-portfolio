@@ -7,7 +7,7 @@ const snapshot: RepositorySnapshot = {
   description: null,
   url: "https://github.com/owner/alpha",
   homepageUrl: null,
-  primaryLanguage: "TypeScript",
+  languages: ["TypeScript", "CSS"],
   topics: ["portfolio"],
   stars: 2,
   updatedAt: "2026-01-01T00:00:00Z",
@@ -58,6 +58,19 @@ Deno.test("treats an entry with an unexpected shape as a miss", async () => {
   await withKv(async (kv) => {
     const cache = new KvProjectCache({ kv, username: "owner", topic: "portfolio" });
     await kv.set(["projects", "repositories", "owner", "portfolio"], { repositories: "nope" });
+
+    assertEquals(await cache.read(), null);
+  });
+});
+
+Deno.test("treats an entry written before `languages` existed as a miss", async () => {
+  await withKv(async (kv) => {
+    const cache = new KvProjectCache({ kv, username: "owner", topic: "portfolio" });
+    const { languages: _languages, ...legacy } = snapshot;
+    await kv.set(["projects", "repositories", "owner", "portfolio"], {
+      repositories: [{ ...legacy, primaryLanguage: "TypeScript" }],
+      fetchedAt: 1234,
+    });
 
     assertEquals(await cache.read(), null);
   });

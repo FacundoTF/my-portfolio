@@ -70,6 +70,7 @@ async function main() {
     overrides: new StaticOverridesRepository(),
     logger,
     cacheTtlSeconds: github.cacheTtlSeconds,
+    hiddenTopic: github.topic,
   });
 
   const app = createApp({

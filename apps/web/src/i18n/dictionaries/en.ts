@@ -24,7 +24,7 @@ export const en = {
       },
       card: {
         noDescription: "No description yet.",
-        topics: "Language and topics",
+        topics: "Languages and topics",
         stars: "Stars",
         updated: "Updated",
         repository: "Source code",
