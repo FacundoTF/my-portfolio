@@ -6,8 +6,8 @@ export const es: CertificationsContent = {
     {
       id: "b2-first",
       title: "B2 First",
-      issuer: "Cambridge English",
-      end: { iso: "2020-12", label: "Diciembre 2020" },
+      issuer: "Asociación Rosarina de Cultura Inglesa",
+      end: { iso: "2021-12", label: "Diciembre 2021" },
       detail: "Puntaje: 168",
     },
   ],
