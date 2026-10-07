@@ -13,7 +13,7 @@ const project = (name: string, overrides: Partial<Project> = {}): Project => ({
   description: `${name} description`,
   url: `https://github.com/FacundoTF/${name}`,
   homepageUrl: null,
-  primaryLanguage: "TypeScript",
+  languages: ["TypeScript"],
   topics: ["portfolio"],
   stars: 1,
   updatedAt: "2026-03-05T10:00:00Z",

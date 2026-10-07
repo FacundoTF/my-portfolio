@@ -6,7 +6,8 @@ export interface RepositorySnapshot {
   readonly description: string | null;
   readonly url: string;
   readonly homepageUrl: string | null;
-  readonly primaryLanguage: string | null;
+  /** Ordered by amount of code, largest first. */
+  readonly languages: readonly string[];
   readonly topics: readonly string[];
   readonly stars: number;
   /** ISO 8601 timestamp of the last push, or of the last repository update when never pushed. */
@@ -35,6 +36,7 @@ function toProject(
   repository: RepositorySnapshot,
   override: ProjectOverride | undefined,
   locale: Locale,
+  hiddenTopic: string,
 ): Project {
   return {
     name: repository.name,
@@ -43,8 +45,8 @@ function toProject(
     homepageUrl: override?.homepageUrl !== undefined
       ? override.homepageUrl
       : repository.homepageUrl,
-    primaryLanguage: repository.primaryLanguage,
-    topics: [...repository.topics],
+    languages: [...repository.languages],
+    topics: repository.topics.filter((topic) => topic.toLowerCase() !== hiddenTopic),
     stars: repository.stars,
     updatedAt: repository.updatedAt,
   };
@@ -53,12 +55,15 @@ function toProject(
 /**
  * Applies the overrides and orders the result: explicit `order` ascending (unordered last), then
  * stars descending, then most recently updated, then name so the order is always deterministic.
+ * `hiddenTopic` (the selection topic, compared case-insensitively) is removed from every project.
  */
 export function buildProjects(
   repositories: readonly RepositorySnapshot[],
   overrides: ProjectOverrides,
   locale: Locale,
+  hiddenTopic: string,
 ): Project[] {
+  const hidden = hiddenTopic.toLowerCase();
   return repositories
     .map((repository) => ({ repository, override: overrideFor(overrides, repository.name) }))
     .filter(({ override }) => override?.hidden !== true)
@@ -68,5 +73,5 @@ export function buildProjects(
       Date.parse(b.repository.updatedAt) - Date.parse(a.repository.updatedAt) ||
       a.repository.name.localeCompare(b.repository.name)
     )
-    .map(({ repository, override }) => toProject(repository, override, locale));
+    .map(({ repository, override }) => toProject(repository, override, locale, hidden));
 }

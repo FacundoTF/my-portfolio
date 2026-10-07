@@ -9,7 +9,7 @@ const project: Project = {
   description: "A pixel-art portfolio.",
   url: "https://github.com/FacundoTF/pixel-portfolio",
   homepageUrl: "https://pixel.example.dev",
-  primaryLanguage: "TypeScript",
+  languages: ["TypeScript"],
   topics: ["portfolio", "react"],
   stars: 12,
   updatedAt: "2026-03-05T10:00:00Z",
@@ -64,7 +64,7 @@ describe.each(["en", "es"] as const)("ProjectCard (%s)", (locale) => {
   });
 
   it("omits the live-site link and the language chip when they are missing", () => {
-    renderCard(locale, { homepageUrl: null, primaryLanguage: null, topics: [] });
+    renderCard(locale, { homepageUrl: null, languages: [], topics: [] });
 
     expect(screen.getAllByRole("link")).toHaveLength(1);
     expect(screen.queryByRole("list")).not.toBeInTheDocument();

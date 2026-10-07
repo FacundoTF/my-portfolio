@@ -16,7 +16,7 @@ function repo(name: string, stars = 0): RepositorySnapshot {
     description: `${name} description`,
     url: `https://github.com/owner/${name}`,
     homepageUrl: null,
-    primaryLanguage: null,
+    languages: [],
     topics: ["portfolio"],
     stars,
     updatedAt: "2026-01-01T00:00:00Z",
@@ -62,6 +62,7 @@ function setup(
     overrides: { findAll: () => Promise.resolve(options.overrides ?? {}) },
     logger: { warn: (message) => warnings.push(message) },
     cacheTtlSeconds: TTL_SECONDS,
+    hiddenTopic: "Portfolio",
     now: () => clock.now,
   });
   const names = async (locale: "es" | "en" = "en") =>
@@ -150,4 +151,12 @@ Deno.test("still serves the fetched repositories when the cache write fails", as
 
   assertEquals(await names(), ["fetched"]);
   assert(warnings[0]!.includes("write"));
+});
+
+Deno.test("hides the selection topic from the served projects", async () => {
+  const { useCase } = setup({ fetched: [{ ...repo("alpha"), topics: ["portfolio", "deno"] }] });
+
+  const [project] = await useCase.execute({ locale: "en" });
+
+  assertEquals(project!.topics, ["deno"]);
 });

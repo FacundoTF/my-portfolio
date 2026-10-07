@@ -17,6 +17,7 @@ const repositorySchema = z.object({
   html_url: z.string(),
   homepage: z.string().nullish(),
   language: z.string().nullish(),
+  owner: z.object({ login: z.string() }).optional(),
   topics: z.array(z.string()).default([]),
   stargazers_count: z.number().int().nonnegative(),
   fork: z.boolean(),
@@ -26,6 +27,9 @@ const repositorySchema = z.object({
 });
 
 const responseSchema = z.array(repositorySchema);
+
+/** Language name to bytes of code, as returned by `GET /repos/{owner}/{repo}/languages`. */
+const languagesSchema = z.record(z.string(), z.number().nonnegative());
 
 type GithubRepository = z.infer<typeof repositorySchema>;
 
@@ -54,13 +58,22 @@ function toHomepageUrl(homepage: string | null | undefined): string | null {
   }
 }
 
-function toSnapshot(repository: GithubRepository): RepositorySnapshot {
+/** Largest language first; equal sizes fall back to the name so the order is deterministic. */
+function sortLanguages(bytesByLanguage: Record<string, number>, fallback: string | null): string[] {
+  const languages = Object.entries(bytesByLanguage)
+    .sort(([nameA, bytesA], [nameB, bytesB]) => bytesB - bytesA || nameA.localeCompare(nameB))
+    .map(([name]) => name);
+  // An empty breakdown (e.g. a repository GitHub could not classify) keeps the primary language.
+  return languages.length === 0 && fallback ? [fallback] : languages;
+}
+
+function toSnapshot(repository: GithubRepository, languages: string[]): RepositorySnapshot {
   return {
     name: repository.name,
     description: repository.description ?? null,
     url: repository.html_url,
     homepageUrl: toHomepageUrl(repository.homepage),
-    primaryLanguage: repository.language ?? null,
+    languages,
     topics: repository.topics,
     stars: repository.stargazers_count,
     // `pushed_at` tracks code activity; `updated_at` also moves on stars or settings changes, so it
@@ -69,7 +82,7 @@ function toSnapshot(repository: GithubRepository): RepositorySnapshot {
   };
 }
 
-/** Lists the owner's public repositories through the GitHub REST API, without any SDK. */
+/** Lists the owner's public repositories and their languages through the GitHub REST API, without any SDK. */
 export class GithubProjectSource implements ProjectSource {
   readonly #username: string;
   readonly #topic: string;
@@ -89,8 +102,31 @@ export class GithubProjectSource implements ProjectSource {
   }
 
   async fetchRepositories(): Promise<RepositorySnapshot[]> {
-    const url = `${GITHUB_API_URL}/users/${encodeURIComponent(this.#username)}/repos` +
-      `?per_page=${PAGE_SIZE}&type=owner&sort=updated`;
+    const repositories = await this.#get(
+      `/users/${
+        encodeURIComponent(this.#username)
+      }/repos?per_page=${PAGE_SIZE}&type=owner&sort=updated`,
+      responseSchema,
+    );
+
+    const selected = repositories.filter((repository) =>
+      !repository.fork && !repository.archived &&
+      repository.topics.some((topic) => topic.toLowerCase() === this.#topic)
+    );
+
+    // One request per selected repository; a portfolio has few, and the KV cache absorbs repeats.
+    return await Promise.all(selected.map(async (repository) => {
+      const owner = repository.owner?.login ?? this.#username;
+      const bytesByLanguage = await this.#get(
+        `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repository.name)}/languages`,
+        languagesSchema,
+      );
+      return toSnapshot(repository, sortLanguages(bytesByLanguage, repository.language ?? null));
+    }));
+  }
+
+  /** GETs one GitHub path and validates the JSON body; every failure becomes `upstream_error`. */
+  async #get<T>(path: string, schema: z.ZodType<T>): Promise<T> {
     const headers: Record<string, string> = {
       Accept: "application/vnd.github+json",
       "X-GitHub-Api-Version": "2022-11-28",
@@ -100,7 +136,10 @@ export class GithubProjectSource implements ProjectSource {
 
     let response: Response;
     try {
-      response = await this.#fetch(url, { headers, signal: AbortSignal.timeout(this.#timeoutMs) });
+      response = await this.#fetch(`${GITHUB_API_URL}${path}`, {
+        headers,
+        signal: AbortSignal.timeout(this.#timeoutMs),
+      });
     } catch (error) {
       throw sourceFailed(error);
     }
@@ -110,18 +149,10 @@ export class GithubProjectSource implements ProjectSource {
       throw sourceFailed(new Error(`GitHub responded with status ${response.status}`));
     }
 
-    let repositories: GithubRepository[];
     try {
-      repositories = responseSchema.parse(await response.json());
+      return schema.parse(await response.json());
     } catch (error) {
       throw sourceFailed(error);
     }
-
-    return repositories
-      .filter((repository) =>
-        !repository.fork && !repository.archived &&
-        repository.topics.some((topic) => topic.toLowerCase() === this.#topic)
-      )
-      .map(toSnapshot);
   }
 }

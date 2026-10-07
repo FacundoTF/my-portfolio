@@ -10,7 +10,7 @@ const cachedRepositoriesSchema = z.object({
     description: z.string().nullable(),
     url: z.string(),
     homepageUrl: z.string().nullable(),
-    primaryLanguage: z.string().nullable(),
+    languages: z.array(z.string()),
     topics: z.array(z.string()),
     stars: z.number(),
     updatedAt: z.string(),
@@ -44,7 +44,8 @@ export class KvProjectCache implements ProjectCache {
 
   async read(): Promise<CachedRepositories | null> {
     const { value } = await this.#kv.get(this.#key);
-    // An entry that no longer matches the current shape (e.g. after a deploy) is simply a miss.
+    // An entry that no longer matches the current shape (e.g. one written before `languages`
+    // existed) is simply a miss, so the schema alone migrates old entries: no key version needed.
     const parsed = cachedRepositoriesSchema.safeParse(value);
     return parsed.success ? parsed.data : null;
   }

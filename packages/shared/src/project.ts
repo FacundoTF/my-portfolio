@@ -3,7 +3,8 @@ export interface Project {
   description: string | null;
   url: string;
   homepageUrl: string | null;
-  primaryLanguage: string | null;
+  /** Ordered by amount of code, largest first. */
+  languages: string[];
   topics: string[];
   stars: number;
   /** ISO 8601 timestamp of the last repository update. */

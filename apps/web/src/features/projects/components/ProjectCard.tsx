@@ -14,9 +14,8 @@ interface ProjectCardProps {
 
 /** One repository: name, description, language and topics, stars, last update and links. */
 export function ProjectCard({ project, locale, labels }: ProjectCardProps) {
-  const { name, description, url, homepageUrl, primaryLanguage, topics, stars, updatedAt } =
-    project;
-  const chips = primaryLanguage ? [primaryLanguage, ...topics] : topics;
+  const { name, description, url, homepageUrl, languages, topics, stars, updatedAt } = project;
+  const chips = [...languages, ...topics];
   return (
     <PixelCard className="project">
       <h3>{name}</h3>

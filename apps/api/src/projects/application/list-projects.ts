@@ -15,6 +15,8 @@ export interface ListProjectsDeps {
   readonly logger: Pick<Logger, "warn">;
   /** How long a cache entry counts as fresh. */
   readonly cacheTtlSeconds: number;
+  /** The topic that selects portfolio repositories; it carries no meaning for visitors. */
+  readonly hiddenTopic: string;
   /** Injectable for tests; returns epoch milliseconds. */
   readonly now?: () => number;
 }
@@ -33,23 +35,26 @@ export class ListProjects {
   readonly #cache: ProjectCache;
   readonly #overrides: OverridesRepository;
   readonly #logger: Pick<Logger, "warn">;
+  readonly #hiddenTopic: string;
   readonly #ttlMs: number;
   readonly #now: () => number;
 
   constructor(
-    { source, cache, overrides, logger, cacheTtlSeconds, now = Date.now }: ListProjectsDeps,
+    { source, cache, overrides, logger, cacheTtlSeconds, hiddenTopic, now = Date.now }:
+      ListProjectsDeps,
   ) {
     this.#source = source;
     this.#cache = cache;
     this.#overrides = overrides;
     this.#logger = logger;
+    this.#hiddenTopic = hiddenTopic;
     this.#ttlMs = cacheTtlSeconds * 1000;
     this.#now = now;
   }
 
   async execute({ locale }: ListProjectsCommand): Promise<Project[]> {
     const repositories = await this.#loadRepositories();
-    return buildProjects(repositories, await this.#overrides.findAll(), locale);
+    return buildProjects(repositories, await this.#overrides.findAll(), locale, this.#hiddenTopic);
   }
 
   async #loadRepositories(): Promise<CachedRepositories["repositories"]> {
