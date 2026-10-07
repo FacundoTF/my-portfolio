@@ -6,7 +6,7 @@ export type Locale = "es" | "en";
 /** Copy the tests rely on; it mirrors the web dictionaries on purpose, so a rename breaks a test. */
 export const COPY = {
   es: {
-    title: "Facundo Farneda | Portafolio de desarrollo",
+    title: "Facundo Farneda | Portfolio de desarrollo",
     headings: {
       hero: "Hola, soy Facundo",
       projects: "Proyectos",

@@ -18,7 +18,7 @@ export const SITE_META: Readonly<Record<Locale, SiteMeta>> = {
     description: "Portfolio of Facundo Farneda: projects, skills and experience.",
   },
   es: {
-    title: "Facundo Farneda | Portafolio de desarrollo",
-    description: "Portafolio de Facundo Farneda: proyectos, habilidades y experiencia.",
+    title: "Facundo Farneda | Portfolio de desarrollo",
+    description: "Portfolio de Facundo Farneda: proyectos, habilidades y experiencia.",
   },
 };
