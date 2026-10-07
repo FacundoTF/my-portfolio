@@ -1,12 +1,13 @@
 import { AxeBuilder } from "@axe-core/playwright";
 import { expect, type Locator, type Page } from "@playwright/test";
+import { SITE_META } from "../../packages/shared/src/site-meta.ts";
 
 export type Locale = "es" | "en";
 
 /** Copy the tests rely on; it mirrors the web dictionaries on purpose, so a rename breaks a test. */
 export const COPY = {
   es: {
-    title: "Facundo Farneda | Portafolio de desarrollo",
+    title: SITE_META.es.title,
     headings: {
       hero: "Hola, soy Facundo",
       projects: "Proyectos",
@@ -28,7 +29,7 @@ export const COPY = {
     messageTooShort: "Tu mensaje debe tener al menos 10 caracteres.",
   },
   en: {
-    title: "Facundo Farneda | Developer portfolio",
+    title: SITE_META.en.title,
     headings: {
       hero: "Hi, I'm Facundo",
       projects: "Projects",
