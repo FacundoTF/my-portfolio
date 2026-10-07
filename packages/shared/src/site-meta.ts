@@ -14,11 +14,11 @@ export interface SiteMeta {
  */
 export const SITE_META: Readonly<Record<Locale, SiteMeta>> = {
   en: {
-    title: "Facundo Farneda | Portfolio",
+    title: "Facundo Farneda | Developer portfolio",
     description: "Portfolio of Facundo Farneda: projects, skills and experience.",
   },
   es: {
-    title: "Facundo Farneda | Portfolio",
+    title: "Facundo Farneda | Portafolio de desarrollo",
     description: "Portafolio de Facundo Farneda: proyectos, habilidades y experiencia.",
   },
 };
