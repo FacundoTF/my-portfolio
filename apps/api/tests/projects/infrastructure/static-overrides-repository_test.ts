@@ -1,4 +1,5 @@
 import { assertEquals, assertThrows } from "@std/assert";
+import bundledOverrides from "../../../content/project-overrides.json" with { type: "json" };
 import {
   parseProjectOverrides,
   StaticOverridesRepository,
@@ -43,7 +44,7 @@ Deno.test("rejects invalid content and names the offending paths", () => {
 });
 
 Deno.test("the repository loads the bundled file and fails fast on bad input", async () => {
-  assertEquals(await new StaticOverridesRepository().findAll(), {});
+  assertEquals(await new StaticOverridesRepository().findAll(), bundledOverrides);
   assertEquals(
     await new StaticOverridesRepository({ alpha: { hidden: true } }).findAll(),
     { alpha: { hidden: true } },

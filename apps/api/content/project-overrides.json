@@ -1,1 +1,8 @@
-{}
+{
+  "DAW-Boogle": {
+    "description": {
+      "es": "Proyecto de la asignatura DAW. Integrantes: Nahuel Cardu y Facundo Farneda",
+      "en": "Web Application Development (DAW) course project, built with Nahuel Cardu"
+    }
+  }
+}
