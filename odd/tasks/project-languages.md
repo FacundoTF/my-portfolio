@@ -29,12 +29,24 @@ GraphQL: works without a token, small change inside the existing adapter, KV cac
 
 | ID | Task                                                                        | Route                                    | Status |
 | -- | --------------------------------------------------------------------------- | ---------------------------------------- | ------ |
-| L1 | API: languages per repo, topic hidden, cache schema, contract change, tests | delegated (writer: 2+ non-trivial files) | [ ]    |
-| L2 | Web: render all languages then topics in `ProjectCard`, tests               | delegated (same writer)                  | [ ]    |
+| L1 | API: languages per repo, topic hidden, cache schema, contract change, tests | delegated (writer: 2+ non-trivial files) | [x]    |
+| L2 | Web: render all languages then topics in `ProjectCard`, tests               | delegated (same writer)                  | [x]    |
 
 ## Progress / Evidence
 
-_None yet._
+- L1 done: endpoint `GET /repos/{owner}/{repo}/languages` (bytes per language) verified via Context7
+  GitHub REST docs. Source fetches it per selected repo (`Promise.all`), validates with Zod, orders
+  by bytes desc then name, falls back to `[language]` on `{}`; any failure is `upstream_error`.
+  `Project.languages` replaces `primaryLanguage`; the topic is passed to `ListProjects`
+  (`hiddenTopic`) and filtered case-insensitively in the domain.
+- Cache: no key bump; the KV schema requires `languages`, so old entries fail `safeParse` and are a
+  miss (tested).
+- L2 done: `ProjectCard` shows all languages then topics, deduped case-insensitively; label now
+  "Languages and topics".
+- Checks: fmt, fmt:check, lint, check clean; Deno 153 passed / 0 failed; Vitest 112 passed; e2e 54
+  passed.
+- Runtime: API served `DAW-Boogle` with languages `[CSS, JavaScript, HTML]` and no `portfolio`
+  topic.
 
 ## Engram mirror
 

@@ -12,10 +12,20 @@ interface ProjectCardProps {
   labels: ProjectCardLabels;
 }
 
-/** One repository: name, description, language and topics, stars, last update and links. */
+/** Languages first (largest first), then the topics that do not repeat a language, ignoring case. */
+function toChips(languages: string[], topics: string[]): string[] {
+  const seen = new Set(languages.map((language) => language.toLowerCase()));
+  const extraTopics = topics.filter((topic) => {
+    const key = topic.toLowerCase();
+    return !seen.has(key) && seen.add(key);
+  });
+  return [...languages, ...extraTopics];
+}
+
+/** One repository: name, description, languages and topics, stars, last update and links. */
 export function ProjectCard({ project, locale, labels }: ProjectCardProps) {
   const { name, description, url, homepageUrl, languages, topics, stars, updatedAt } = project;
-  const chips = [...languages, ...topics];
+  const chips = toChips(languages, topics);
   return (
     <PixelCard className="project">
       <h3>{name}</h3>
