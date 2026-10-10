@@ -1,0 +1,54 @@
+/* The accent token changes per theme, so the frame and the wipe follow light/dark automatically. */
+.avatar-swap {
+  position: relative;
+  display: grid;
+  box-sizing: content-box;
+  overflow: hidden;
+  border: calc(2 * var(--pixel)) solid var(--color-accent);
+}
+
+.avatar-swap__photo {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  visibility: hidden;
+}
+
+.avatar-swap__photo[data-active="true"] {
+  visibility: visible;
+}
+
+.avatar-swap__wipe {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-auto-rows: 1fr;
+  pointer-events: none;
+}
+
+/*
+ * Each band slides in from the left, holds, then leaves to the right, a little after the band above.
+ * With 10 bands × 15 ms of stagger they all overlap between ~345 and ~390 ms, when the photo swaps.
+ */
+.avatar-swap__band {
+  /* A 1px overlap hides the antialiased seam between neighbouring bands. */
+  margin-block-end: -1px;
+  background: var(--color-accent);
+  clip-path: inset(0 100% 0 0);
+  animation: avatar-swap-band 600ms steps(6, jump-none) calc(var(--band) * 15ms) both;
+}
+
+@keyframes avatar-swap-band {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  35%,
+  65% {
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    clip-path: inset(0 0 0 100%);
+  }
+}

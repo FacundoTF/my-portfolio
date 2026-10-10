@@ -1,8 +1,11 @@
 import { useI18n } from "../../i18n/index.ts";
 import { Reveal, Section } from "../../ui/index.ts";
-import { HeroIntro } from "./components/index.ts";
+import { AvatarSwap, HeroIntro } from "./components/index.ts";
 import { heroContent } from "./content/index.ts";
 import "./HeroSection.css";
+
+// The real-life photo greets visitors first, then it alternates with the original avatar.
+const AVATARS = ["/avatar-irl.jpg", "/avatar.jpg"] as const;
 
 export function HeroSection() {
   const { locale, t } = useI18n();
@@ -21,13 +24,7 @@ export function HeroSection() {
           ]}
         />
         <Reveal className="hero-layout__avatar">
-          <img
-            className="hero-layout__photo"
-            src="/avatar.jpg"
-            alt="Facundo Tomás Farneda"
-            width="220"
-            height="220"
-          />
+          <AvatarSwap sources={AVATARS} alt="Facundo Tomás Farneda" size={220} />
         </Reveal>
       </div>
     </Section>
