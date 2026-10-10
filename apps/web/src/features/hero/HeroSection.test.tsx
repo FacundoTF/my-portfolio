@@ -1,9 +1,9 @@
-import { render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { act, render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { dictionaries } from "../../i18n/dictionaries/index.ts";
 import { I18nProvider } from "../../i18n/index.ts";
-import { visit } from "../../test/helpers.ts";
-import { HeroIntro } from "./components/index.ts";
+import { stubReducedMotion, visit } from "../../test/helpers.ts";
+import { AvatarSwap, HeroIntro } from "./components/index.ts";
 import { heroContent } from "./content/index.ts";
 import { HeroSection } from "./HeroSection.tsx";
 
@@ -29,7 +29,7 @@ describe.each(["en", "es"] as const)("HeroSection (%s)", (locale) => {
     expect(within(section).getByRole("link", { name: t.sections.hero.actions.projects }))
       .toHaveAttribute("href", "#projects");
     expect(within(section).getByRole("img", { name: content.name }))
-      .toHaveAttribute("src", "/avatar.jpg");
+      .toHaveAttribute("src", "/avatar-irl.jpg");
     expect(within(section).getByRole("link", { name: t.sections.hero.actions.contact }))
       .toHaveAttribute("href", "#contact");
   });
@@ -56,5 +56,41 @@ describe("hero components", () => {
     );
 
     expect(container.querySelector(".hero-intro__cursor")).toHaveAttribute("aria-hidden", "true");
+  });
+});
+
+describe("AvatarSwap", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  const visiblePhoto = () => screen.getByRole("img", { name: "Ada" });
+
+  it("shows the first photo, then alternates every 3 seconds behind an accent wipe", () => {
+    vi.useFakeTimers();
+    const { container } = render(<AvatarSwap sources={["/a.jpg", "/b.jpg"]} alt="Ada" size={10} />);
+
+    expect(visiblePhoto()).toHaveAttribute("src", "/a.jpg");
+    expect(container.querySelector(".avatar-swap__wipe")).toBeNull();
+
+    act(() => vi.advanceTimersByTime(3000));
+    expect(container.querySelector(".avatar-swap__wipe")).toHaveAttribute("aria-hidden", "true");
+    expect(visiblePhoto()).toHaveAttribute("src", "/a.jpg");
+
+    act(() => vi.advanceTimersByTime(400));
+    expect(visiblePhoto()).toHaveAttribute("src", "/b.jpg");
+
+    act(() => vi.advanceTimersByTime(3000));
+    expect(visiblePhoto()).toHaveAttribute("src", "/a.jpg");
+  });
+
+  it("swaps photos in place, without the wipe, when motion is reduced", () => {
+    stubReducedMotion(true);
+    vi.useFakeTimers();
+    const { container } = render(<AvatarSwap sources={["/a.jpg", "/b.jpg"]} alt="Ada" size={10} />);
+
+    act(() => vi.advanceTimersByTime(3000));
+    expect(visiblePhoto()).toHaveAttribute("src", "/b.jpg");
+    expect(container.querySelector(".avatar-swap__wipe")).toBeNull();
   });
 });
