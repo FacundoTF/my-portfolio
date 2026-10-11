@@ -27,7 +27,7 @@ apps/
   web/             Vite + React app
     src/
       app/           shell: header, nav, language switch, theme toggle
-      features/      hero, projects, skills, experience, contact (container + presentational)
+      features/      hero, projects, skills, experience, education, certifications, contact (container + presentational)
       ui/            atoms: Section, PixelButton, PixelCard, Reveal, ...
       i18n/ theme/ api/
 packages/shared/   Zod schemas, `Locale`, `Project` and site metadata used by both apps

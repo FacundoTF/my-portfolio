@@ -6,12 +6,14 @@ export type Locale = "es" | "en";
 /** Copy the tests rely on; it mirrors the web dictionaries on purpose, so a rename breaks a test. */
 export const COPY = {
   es: {
-    title: "Facundo Farneda | Portafolio de desarrollo",
+    title: "Facundo Farneda | Portfolio de desarrollo",
     headings: {
       hero: "Hola, soy Facundo",
       projects: "Proyectos",
       skills: "Habilidades",
       experience: "Experiencia",
+      education: "Educación",
+      certifications: "Certificaciones",
       contact: "Contacto",
     },
     nav: { projects: "Proyectos", contact: "Contacto" },
@@ -32,6 +34,8 @@ export const COPY = {
       projects: "Projects",
       skills: "Skills",
       experience: "Experience",
+      education: "Education",
+      certifications: "Certifications",
       contact: "Contact",
     },
     nav: { projects: "Projects", contact: "Contact" },
@@ -47,7 +51,15 @@ export const COPY = {
   },
 } as const;
 
-export const SECTIONS = ["hero", "projects", "skills", "experience", "contact"] as const;
+export const SECTIONS = [
+  "hero",
+  "projects",
+  "skills",
+  "experience",
+  "education",
+  "certifications",
+  "contact",
+] as const;
 
 /** Opens a localized page and waits until React has rendered the page heading. */
 export async function openSite(page: Page, locale: Locale): Promise<void> {

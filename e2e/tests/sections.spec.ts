@@ -5,7 +5,7 @@ const GITHUB_PROFILE = "https://github.com/FacundoTF";
 
 for (const locale of ["es", "en"] as const satisfies readonly Locale[]) {
   test.describe(`sections (${locale})`, () => {
-    test("renders the five sections with their headings", async ({ page }) => {
+    test("renders every section with its heading", async ({ page }) => {
       await openSite(page, locale);
       for (const id of SECTIONS) {
         const section = page.locator(`section#${id}`);

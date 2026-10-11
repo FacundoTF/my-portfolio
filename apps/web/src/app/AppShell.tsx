@@ -1,4 +1,6 @@
+import { CertificationsSection } from "../features/certifications/CertificationsSection.tsx";
 import { ContactSection } from "../features/contact/ContactSection.tsx";
+import { EducationSection } from "../features/education/EducationSection.tsx";
 import { ExperienceSection } from "../features/experience/ExperienceSection.tsx";
 import { HeroSection } from "../features/hero/HeroSection.tsx";
 import { ProjectsSection } from "../features/projects/ProjectsSection.tsx";
@@ -19,6 +21,8 @@ export function AppShell() {
         <ProjectsSection />
         <SkillsSection />
         <ExperienceSection />
+        <EducationSection />
+        <CertificationsSection />
         <ContactSection />
       </main>
       <Footer />
