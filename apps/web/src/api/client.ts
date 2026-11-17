@@ -28,7 +28,13 @@ export class ApiError extends Error {
 }
 
 export function isAbortError(error: unknown): boolean {
-  return error instanceof DOMException && error.name === "AbortError";
+  // Checked by name, not `instanceof DOMException`: the abort reason may come from another realm
+  // (e.g. jsdom's AbortController under Node), whose DOMException is a different class.
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    (error as { name?: unknown }).name === "AbortError"
+  );
 }
 
 interface RequestOptions {
@@ -40,8 +46,14 @@ interface RequestOptions {
 function isApiErrorBody(value: unknown): value is ApiErrorBody {
   if (typeof value !== "object" || value === null || !("error" in value)) return false;
   const { error } = value;
-  return typeof error === "object" && error !== null && "code" in error &&
-    typeof error.code === "string" && "message" in error && typeof error.message === "string";
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "code" in error &&
+    typeof error.code === "string" &&
+    "message" in error &&
+    typeof error.message === "string"
+  );
 }
 
 function positiveSeconds(value: unknown): number | undefined {
@@ -80,9 +92,10 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
     response = await fetch(path, {
       method,
       signal,
-      headers: body === undefined
-        ? { Accept: "application/json" }
-        : { Accept: "application/json", "Content-Type": "application/json" },
+      headers:
+        body === undefined
+          ? { Accept: "application/json" }
+          : { Accept: "application/json", "Content-Type": "application/json" },
       body: body === undefined ? undefined : JSON.stringify(body),
     });
   } catch (error) {
@@ -93,7 +106,7 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
   if (!response.ok) throw await toApiError(response);
 
   try {
-    return await response.json() as T;
+    return (await response.json()) as T;
   } catch (error) {
     if (isAbortError(error)) throw error;
     throw new ApiError(response.status, "invalid_response", "The response was not valid JSON", {
