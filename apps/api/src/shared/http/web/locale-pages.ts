@@ -1,4 +1,4 @@
-import { type Locale, LOCALES, SITE_META, SITE_NAME, type SiteMeta } from "@portfolio/shared";
+import { LOCALES, type Locale, SITE_META, SITE_NAME, type SiteMeta } from "@portfolio/shared";
 import { escapeHtml } from "./html.ts";
 
 const OPEN_GRAPH_LOCALES: Readonly<Record<Locale, string>> = { es: "es_ES", en: "en_US" };
@@ -33,8 +33,8 @@ function seoTags(locale: Locale, siteUrl: string, meta: SiteMeta): string {
     `<meta property="og:description" content="${attr(meta.description)}" />`,
     `<meta property="og:url" content="${url(`/${locale}`)}" />`,
     `<meta property="og:locale" content="${OPEN_GRAPH_LOCALES[locale]}" />`,
-    ...LOCALES.filter((l) => l !== locale).map((l) =>
-      `<meta property="og:locale:alternate" content="${OPEN_GRAPH_LOCALES[l]}" />`
+    ...LOCALES.filter((l) => l !== locale).map(
+      (l) => `<meta property="og:locale:alternate" content="${OPEN_GRAPH_LOCALES[l]}" />`,
     ),
     '<meta name="twitter:card" content="summary" />',
     `<meta name="twitter:title" content="${attr(meta.title)}" />`,
@@ -60,8 +60,10 @@ export function renderLocalePage(
     .replace(
       DESCRIPTION,
       () =>
-        `<meta name="description" content="${escapeHtml(meta.description)}" />\n    ${
-          seoTags(locale, siteUrl, meta)
-        }`,
+        `<meta name="description" content="${escapeHtml(meta.description)}" />\n    ${seoTags(
+          locale,
+          siteUrl,
+          meta,
+        )}`,
     );
 }

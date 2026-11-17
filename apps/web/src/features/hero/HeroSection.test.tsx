@@ -26,12 +26,16 @@ describe.each(["en", "es"] as const)("HeroSection (%s)", (locale) => {
     expect(within(section).getByText(content.name)).toBeInTheDocument();
     expect(within(section).getByText(content.role)).toBeInTheDocument();
     expect(within(section).getByText(content.pitch)).toBeInTheDocument();
-    expect(within(section).getByRole("link", { name: t.sections.hero.actions.projects }))
-      .toHaveAttribute("href", "#projects");
-    expect(within(section).getByRole("img", { name: content.name }))
-      .toHaveAttribute("src", "/avatar-irl.jpg");
-    expect(within(section).getByRole("link", { name: t.sections.hero.actions.contact }))
-      .toHaveAttribute("href", "#contact");
+    expect(
+      within(section).getByRole("link", { name: t.sections.hero.actions.projects }),
+    ).toHaveAttribute("href", "#projects");
+    expect(within(section).getByRole("img", { name: content.name })).toHaveAttribute(
+      "src",
+      "/avatar-irl.jpg",
+    );
+    expect(
+      within(section).getByRole("link", { name: t.sections.hero.actions.contact }),
+    ).toHaveAttribute("href", "#contact");
   });
 });
 

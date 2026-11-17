@@ -41,9 +41,9 @@ describe("validateContact", () => {
       ok: false,
       codes: { name: "name_too_short", email: "email_invalid", message: "message_too_short" },
     });
-    expect(
-      validateContact({ ...valid, name: "a".repeat(NAME_MAX_LENGTH + 1) }),
-    ).toMatchObject({ codes: { name: "name_too_long" } });
+    expect(validateContact({ ...valid, name: "a".repeat(NAME_MAX_LENGTH + 1) })).toMatchObject({
+      codes: { name: "name_too_long" },
+    });
     expect(
       validateContact({ ...valid, message: "a".repeat(MESSAGE_MAX_LENGTH + 1) }),
     ).toMatchObject({ codes: { message: "message_too_long" } });
@@ -52,15 +52,17 @@ describe("validateContact", () => {
 
 describe("codesFromServerDetails", () => {
   it("maps known fields and ignores anything else", () => {
-    expect(codesFromServerDetails({
-      issues: [
-        { path: "email", code: "email_invalid" },
-        { path: "email", code: "email_too_long" },
-        { path: "website", code: "x" },
-        { path: "name" },
-        null,
-      ],
-    })).toEqual({ email: "email_invalid" });
+    expect(
+      codesFromServerDetails({
+        issues: [
+          { path: "email", code: "email_invalid" },
+          { path: "email", code: "email_too_long" },
+          { path: "website", code: "x" },
+          { path: "name" },
+          null,
+        ],
+      }),
+    ).toEqual({ email: "email_invalid" });
     expect(codesFromServerDetails(undefined)).toEqual({});
     expect(codesFromServerDetails({ issues: "nope" })).toEqual({});
   });

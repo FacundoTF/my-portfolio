@@ -8,8 +8,8 @@ interface MediaPreferences {
 /** jsdom has no `matchMedia`; this answers the colour-scheme and reduced-motion queries only. */
 export function stubMediaPreferences({ theme = "light", reducedMotion = false }: MediaPreferences) {
   vi.stubGlobal("matchMedia", (query: string) => ({
-    matches: (theme === "dark" && query.includes("dark")) ||
-      (reducedMotion && query.includes("reduce")),
+    matches:
+      (theme === "dark" && query.includes("dark")) || (reducedMotion && query.includes("reduce")),
     media: query,
     addEventListener: () => {},
     removeEventListener: () => {},
@@ -44,7 +44,7 @@ type FetchHandler = (url: string, init?: RequestInit) => Response | Promise<Resp
 /** Replaces `fetch`; the returned mock records every call as `[url, init]`. */
 export function stubFetch(handler: FetchHandler) {
   const mock = vi.fn((input: RequestInfo | URL, init?: RequestInit) =>
-    Promise.resolve(handler(String(input), init))
+    Promise.resolve(handler(String(input), init)),
   );
   vi.stubGlobal("fetch", mock);
   return mock;

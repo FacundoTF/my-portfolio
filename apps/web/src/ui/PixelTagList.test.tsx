@@ -7,9 +7,10 @@ describe("PixelTagList", () => {
     render(<PixelTagList items={["React", "Deno"]} label="Stack" />);
 
     const list = screen.getByRole("list", { name: "Stack" });
-    expect(within(list).getAllByRole("listitem").map((item) => item.textContent)).toEqual([
-      "React",
-      "Deno",
-    ]);
+    expect(
+      within(list)
+        .getAllByRole("listitem")
+        .map((item) => item.textContent),
+    ).toEqual(["React", "Deno"]);
   });
 });

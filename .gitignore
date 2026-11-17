@@ -17,7 +17,5 @@ playwright-report/
 *.log
 .DS_Store
 
-# Deno KV local databases
-*.sqlite3
-*.sqlite3-shm
-*.sqlite3-wal
+# Vercel build output and local project link
+.vercel/

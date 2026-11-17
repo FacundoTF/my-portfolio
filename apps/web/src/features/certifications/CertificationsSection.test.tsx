@@ -3,8 +3,8 @@ import { describe, expect, it } from "vitest";
 import { dictionaries } from "../../i18n/dictionaries/index.ts";
 import { I18nProvider } from "../../i18n/index.ts";
 import { visit } from "../../test/helpers.ts";
-import { certificationsContent } from "./content/index.ts";
 import { CertificationsSection } from "./CertificationsSection.tsx";
+import { certificationsContent } from "./content/index.ts";
 
 describe.each(["en", "es"] as const)("CertificationsSection (%s)", (locale) => {
   const t = dictionaries[locale].sections.certifications;
@@ -23,8 +23,9 @@ describe.each(["en", "es"] as const)("CertificationsSection (%s)", (locale) => {
     const { entries } = certificationsContent[locale];
     expect(within(list).getAllByRole("listitem")).toHaveLength(entries.length);
     for (const entry of entries) {
-      expect(within(list).getByRole("heading", { level: 3, name: entry.title }))
-        .toBeInTheDocument();
+      expect(
+        within(list).getByRole("heading", { level: 3, name: entry.title }),
+      ).toBeInTheDocument();
       expect(within(list).getByText(entry.end.label)).toHaveAttribute("datetime", entry.end.iso);
     }
   });

@@ -12,14 +12,18 @@ export function renderSitemapXml(siteUrl: string): string {
     ...LOCALES.map((l) => ({ hreflang: l, href: `${siteUrl}/${l}` })),
     { hreflang: "x-default", href: `${siteUrl}/` },
   ]
-    .map(({ hreflang, href }) =>
-      `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${escapeHtml(href)}"/>`
+    .map(
+      ({ hreflang, href }) =>
+        `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${escapeHtml(href)}"/>`,
     )
     .join("\n");
-  const urls = LOCALES.map((locale) =>
-    `  <url>\n    <loc>${escapeHtml(`${siteUrl}/${locale}`)}</loc>\n${alternates}\n  </url>`
+  const urls = LOCALES.map(
+    (locale) =>
+      `  <url>\n    <loc>${escapeHtml(`${siteUrl}/${locale}`)}</loc>\n${alternates}\n  </url>`,
   ).join("\n");
-  return `<?xml version="1.0" encoding="UTF-8"?>\n` +
+  return (
+    `<?xml version="1.0" encoding="UTF-8"?>\n` +
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" ` +
-    `xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`;
+    `xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`
+  );
 }

@@ -45,9 +45,7 @@ describe.each(["en", "es"] as const)("ContactSection validation (%s)", (locale) 
     expect(fetchMock).not.toHaveBeenCalled();
     expect(form.name()).toHaveAccessibleDescription(form.t.errors.name_too_short);
     expect(form.email()).toHaveAccessibleDescription(form.t.errors.email_invalid);
-    expect(form.message()).toHaveAccessibleDescription(
-      new RegExp(form.t.errors.message_too_short),
-    );
+    expect(form.message()).toHaveAccessibleDescription(new RegExp(form.t.errors.message_too_short));
     for (const field of [form.name(), form.email(), form.message()]) {
       expect(field).toHaveAttribute("aria-invalid", "true");
     }
@@ -147,8 +145,8 @@ describe("ContactSection submission", () => {
 
   it("disables the submit button while the request is in flight", async () => {
     let respond!: (response: Response) => void;
-    const fetchMock = stubFetch(() =>
-      new Promise<Response>((resolve) => (respond = resolve)) as never
+    const fetchMock = stubFetch(
+      () => new Promise<Response>((resolve) => (respond = resolve)) as never,
     );
     const form = setup();
     await fillValid(form);
@@ -167,11 +165,14 @@ describe("ContactSection submission", () => {
   it("maps server validation issues onto their fields and keeps the input", async () => {
     stubFetch(() =>
       apiError(400, "validation_error", {
-        issues: [{ path: "email", code: "email_invalid" }, {
-          path: "message",
-          code: "message_too_long",
-        }],
-      })
+        issues: [
+          { path: "email", code: "email_invalid" },
+          {
+            path: "message",
+            code: "message_too_long",
+          },
+        ],
+      }),
     );
     const form = setup();
     await fillValid(form);
@@ -180,9 +181,7 @@ describe("ContactSection submission", () => {
 
     await waitFor(() => expect(form.email()).toHaveAttribute("aria-invalid", "true"));
     expect(form.email()).toHaveAccessibleDescription(form.t.errors.email_invalid);
-    expect(form.message()).toHaveAccessibleDescription(
-      new RegExp(form.t.errors.message_too_long),
-    );
+    expect(form.message()).toHaveAccessibleDescription(new RegExp(form.t.errors.message_too_long));
     expect(form.name()).not.toHaveAttribute("aria-invalid");
     expect(form.email()).toHaveFocus();
     expect(form.email()).toHaveValue("ada@example.com");

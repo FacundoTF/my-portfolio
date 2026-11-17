@@ -6,7 +6,7 @@ type Leaf = [path: string, value: string];
 
 function leaves(value: object, prefix = ""): Leaf[] {
   return Object.entries(value).flatMap(([key, child]): Leaf[] =>
-    typeof child === "string" ? [[`${prefix}${key}`, child]] : leaves(child, `${prefix}${key}.`)
+    typeof child === "string" ? [[`${prefix}${key}`, child]] : leaves(child, `${prefix}${key}.`),
   );
 }
 
@@ -16,9 +16,16 @@ describe("dictionaries", () => {
   });
 
   it("exposes identical keys in every locale (runtime check on top of the type check)", () => {
-    const expected = leaves(dictionaries.en).map(([path]) => path).sort();
+    const expected = leaves(dictionaries.en)
+      .map(([path]) => path)
+      .sort();
     for (const locale of LOCALES) {
-      expect(leaves(dictionaries[locale]).map(([path]) => path).sort(), locale).toEqual(expected);
+      expect(
+        leaves(dictionaries[locale])
+          .map(([path]) => path)
+          .sort(),
+        locale,
+      ).toEqual(expected);
     }
   });
 

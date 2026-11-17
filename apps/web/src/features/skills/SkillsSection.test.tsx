@@ -20,15 +20,19 @@ describe.each(["en", "es"] as const)("SkillsSection (%s)", (locale) => {
 
     const section = document.getElementById("skills")!;
     expect(section).toHaveAccessibleName(t.sections.skills.heading);
-    expect(within(section).getByRole("group", { name: t.sections.skills.inventoryLabel }))
-      .toBeInTheDocument();
+    expect(
+      within(section).getByRole("group", { name: t.sections.skills.inventoryLabel }),
+    ).toBeInTheDocument();
     for (const group of skillsContent[locale].groups) {
-      expect(within(section).getByRole("heading", { level: 3, name: group.title }))
-        .toBeInTheDocument();
+      expect(
+        within(section).getByRole("heading", { level: 3, name: group.title }),
+      ).toBeInTheDocument();
       const list = within(section).getByRole("list", { name: group.title });
-      expect(within(list).getAllByRole("listitem").map((item) => item.textContent)).toEqual(
-        group.skills,
-      );
+      expect(
+        within(list)
+          .getAllByRole("listitem")
+          .map((item) => item.textContent),
+      ).toEqual(group.skills);
     }
   });
 });

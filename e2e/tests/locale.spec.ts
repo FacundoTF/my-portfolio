@@ -2,7 +2,10 @@ import { expect, test } from "@playwright/test";
 import { COPY, type Locale, openSite } from "../support/site.ts";
 
 test.describe("language", () => {
-  for (const [browserLocale, locale] of [["es-AR", "es"], ["en-US", "en"]] as const) {
+  for (const [browserLocale, locale] of [
+    ["es-AR", "es"],
+    ["en-US", "en"],
+  ] as const) {
     test.describe(`browser language ${browserLocale}`, () => {
       test.use({ locale: browserLocale });
 

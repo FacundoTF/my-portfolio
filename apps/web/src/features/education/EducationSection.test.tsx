@@ -23,8 +23,9 @@ describe.each(["en", "es"] as const)("EducationSection (%s)", (locale) => {
     const { entries } = educationContent[locale];
     expect(within(list).getAllByRole("listitem")).toHaveLength(entries.length);
     for (const entry of entries) {
-      expect(within(list).getByRole("heading", { level: 3, name: entry.title }))
-        .toBeInTheDocument();
+      expect(
+        within(list).getByRole("heading", { level: 3, name: entry.title }),
+      ).toBeInTheDocument();
       expect(within(list).getByText(entry.end.label)).toHaveAttribute("datetime", entry.end.iso);
     }
   });

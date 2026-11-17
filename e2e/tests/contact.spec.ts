@@ -5,7 +5,9 @@ for (const locale of ["es", "en"] as const satisfies readonly Locale[]) {
   const copy = COPY[locale];
 
   test.describe(`contact (${locale})`, () => {
-    test("submitting an empty form shows field errors and focuses the first one", async ({ page }) => {
+    test("submitting an empty form shows field errors and focuses the first one", async ({
+      page,
+    }) => {
       await openSite(page, locale);
       const contact = page.locator("section#contact");
 

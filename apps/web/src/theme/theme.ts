@@ -25,8 +25,8 @@ export function storeTheme(theme: Theme): void {
 }
 
 export function systemTheme(): Theme {
-  const prefersDark = typeof matchMedia === "function" &&
-    matchMedia("(prefers-color-scheme: dark)").matches;
+  const prefersDark =
+    typeof matchMedia === "function" && matchMedia("(prefers-color-scheme: dark)").matches;
   return prefersDark ? "dark" : "light";
 }
 

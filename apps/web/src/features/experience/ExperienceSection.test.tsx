@@ -24,7 +24,8 @@ describe.each(["en", "es"] as const)("ExperienceSection (%s)", (locale) => {
     expect(log.tagName).toBe("OL");
 
     const { entries } = experienceContent[locale];
-    const items = within(log).getAllByRole("listitem", { hidden: false })
+    const items = within(log)
+      .getAllByRole("listitem", { hidden: false })
       .filter((item) => item.parentElement === log);
     expect(items).toHaveLength(entries.length);
 
@@ -49,16 +50,18 @@ describe("QuestLog", () => {
         label="Log"
         presentLabel="Now"
         techLabel="Tech"
-        entries={[{
-          id: "e",
-          role: "Dev",
-          organisation: "Org",
-          start: { iso: "2020-01", label: "Jan 2020" },
-          end: { iso: "2021-02", label: "Feb 2021" },
-          summary: "Summary",
-          highlights: ["Did a thing"],
-          tech: ["TS"],
-        }]}
+        entries={[
+          {
+            id: "e",
+            role: "Dev",
+            organisation: "Org",
+            start: { iso: "2020-01", label: "Jan 2020" },
+            end: { iso: "2021-02", label: "Feb 2021" },
+            summary: "Summary",
+            highlights: ["Did a thing"],
+            tech: ["TS"],
+          },
+        ]}
       />,
     );
 
@@ -73,16 +76,18 @@ describe("QuestLog", () => {
         label="Log"
         presentLabel="Now"
         techLabel="Tech"
-        entries={[{
-          id: "e",
-          role: "Dev",
-          organisation: "Org",
-          start: { iso: "2020-01", label: "Jan 2020" },
-          end: null,
-          summary: "Summary",
-          highlights: [],
-          tech: [],
-        }]}
+        entries={[
+          {
+            id: "e",
+            role: "Dev",
+            organisation: "Org",
+            start: { iso: "2020-01", label: "Jan 2020" },
+            end: null,
+            summary: "Summary",
+            highlights: [],
+            tech: [],
+          },
+        ]}
       />,
     );
 

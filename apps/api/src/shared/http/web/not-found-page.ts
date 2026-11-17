@@ -1,4 +1,4 @@
-import { type Locale, LOCALES } from "@portfolio/shared";
+import { LOCALES, type Locale } from "@portfolio/shared";
 import { escapeHtml } from "./html.ts";
 
 const COPY: Readonly<Record<Locale, { title: string; message: string; label: string }>> = {
@@ -14,14 +14,16 @@ const COPY: Readonly<Record<Locale, { title: string; message: string; label: str
   },
 };
 
-const STYLE = "body{font-family:monospace;max-width:36rem;margin:4rem auto;padding:0 1rem;" +
+const STYLE =
+  "body{font-family:monospace;max-width:36rem;margin:4rem auto;padding:0 1rem;" +
   "background:#14121f;color:#f4efe4}a{color:inherit;font-size:1.25rem}";
 
 /** Minimal 404 shell: no scripts, only an inline style the CSP already allows. */
 export function renderNotFoundPage(locale: Locale): string {
   const { title, message } = COPY[locale];
-  const links = LOCALES.map((l) => `<li><a href="/${l}" hreflang="${l}">${COPY[l].label}</a></li>`)
-    .join("");
+  const links = LOCALES.map(
+    (l) => `<li><a href="/${l}" hreflang="${l}">${COPY[l].label}</a></li>`,
+  ).join("");
   return `<!doctype html>
 <html lang="${locale}">
   <head>

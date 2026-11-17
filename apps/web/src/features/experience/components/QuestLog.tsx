@@ -23,13 +23,17 @@ export function QuestLog({ entries, label, presentLabel, techLabel }: QuestLogPr
               <p className="quest__period">
                 <time dateTime={entry.start.iso}>{entry.start.label}</time>
                 {" – "}
-                {entry.end
-                  ? <time dateTime={entry.end.iso}>{entry.end.label}</time>
-                  : <span>{presentLabel}</span>}
+                {entry.end ? (
+                  <time dateTime={entry.end.iso}>{entry.end.label}</time>
+                ) : (
+                  <span>{presentLabel}</span>
+                )}
               </p>
               <p>{entry.summary}</p>
               <ul className="quest__highlights">
-                {entry.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+                {entry.highlights.map((highlight) => (
+                  <li key={highlight}>{highlight}</li>
+                ))}
               </ul>
               <PixelTagList items={entry.tech} label={techLabel} />
             </PixelCard>

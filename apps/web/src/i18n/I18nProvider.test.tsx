@@ -3,9 +3,9 @@ import { act, render, renderHook, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { stubBrowserLanguages, visit } from "../test/helpers.ts";
+import { dictionaries } from "./dictionaries/index.ts";
 import { useI18n } from "./I18nContext.ts";
 import { I18nProvider } from "./I18nProvider.tsx";
-import { dictionaries } from "./dictionaries/index.ts";
 
 const wrapper = ({ children }: { children: ReactNode }) => <I18nProvider>{children}</I18nProvider>;
 

@@ -42,10 +42,9 @@
 
   /* Stepped border: four hard-edged shadows draw a notched pixel frame without border-radius. */
   --shadow-pixel-border:
-    0 calc(-1 * var(--pixel)) 0 0 var(--color-border),
-    0 var(--pixel) 0 0 var(--color-border),
-    calc(-1 * var(--pixel)) 0 0 0 var(--color-border),
-    var(--pixel) 0 0 0 var(--color-border);
-  --shadow-pixel-raised: var(--shadow-pixel-border), calc(2 * var(--pixel)) calc(2 * var(--pixel)) 0
-    0 var(--color-shadow);
+    0 calc(-1 * var(--pixel)) 0 0 var(--color-border), 0 var(--pixel) 0 0 var(--color-border),
+    calc(-1 * var(--pixel)) 0 0 0 var(--color-border), var(--pixel) 0 0 0 var(--color-border);
+  --shadow-pixel-raised:
+    var(--shadow-pixel-border),
+    calc(2 * var(--pixel)) calc(2 * var(--pixel)) 0 0 var(--color-shadow);
 }

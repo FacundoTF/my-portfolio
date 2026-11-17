@@ -10,6 +10,7 @@ interface SkillInventoryProps {
 /** RPG-style inventory: one framed bag per skill group, items as slots. */
 export function SkillInventory({ groups, label }: SkillInventoryProps) {
   return (
+    // biome-ignore lint/a11y/useSemanticElements: a labelled group of lists, not a form fieldset.
     <div role="group" aria-label={label} className="skill-inventory">
       {groups.map((group, index) => {
         const headingId = `skills-group-${group.id}`;
