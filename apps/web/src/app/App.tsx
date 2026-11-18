@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/react";
 import { I18nProvider } from "../i18n/index.ts";
 import { ThemeProvider } from "../theme/index.ts";
 import { AppShell } from "./AppShell.tsx";
@@ -7,6 +8,7 @@ export function App() {
     <I18nProvider>
       <ThemeProvider>
         <AppShell />
+        <Analytics />
       </ThemeProvider>
     </I18nProvider>
   );
