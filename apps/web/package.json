@@ -12,6 +12,7 @@
     "@fontsource/press-start-2p": "^5.3.0",
     "@fontsource/vt323": "^5.3.0",
     "@portfolio/shared": "*",
+    "@vercel/analytics": "^2.0.1",
     "motion": "^13.4.6",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
