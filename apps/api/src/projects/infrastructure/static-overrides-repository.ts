@@ -1,7 +1,7 @@
 import { z } from "zod";
+import bundledOverrides from "../../../content/project-overrides.json" with { type: "json" };
 import type { OverridesRepository } from "../application/ports.ts";
 import type { ProjectOverrides } from "../domain/project.ts";
-import bundledOverrides from "../../../content/project-overrides.json" with { type: "json" };
 
 const httpUrl = z.url({ protocol: /^https?$/, error: "must be an http(s) URL" });
 
@@ -10,10 +10,12 @@ const nonEmptyText = z.string().min(1, { error: "must not be empty" });
 const overridesSchema = z.record(
   z.string(),
   z.strictObject({
-    description: z.strictObject({
-      es: nonEmptyText.optional(),
-      en: nonEmptyText.optional(),
-    }).optional(),
+    description: z
+      .strictObject({
+        es: nonEmptyText.optional(),
+        en: nonEmptyText.optional(),
+      })
+      .optional(),
     homepageUrl: httpUrl.nullable().optional(),
     order: z.number().finite().optional(),
     hidden: z.boolean().optional(),
@@ -24,8 +26,8 @@ const overridesSchema = z.record(
 export function parseProjectOverrides(raw: unknown): ProjectOverrides {
   const parsed = overridesSchema.safeParse(raw);
   if (parsed.success) return parsed.data;
-  const problems = parsed.error.issues.map((issue) =>
-    `  - ${issue.path.join(".") || "(root)"}: ${issue.message}`
+  const problems = parsed.error.issues.map(
+    (issue) => `  - ${issue.path.join(".") || "(root)"}: ${issue.message}`,
   );
   throw new Error(`Invalid project overrides:\n${problems.join("\n")}`);
 }

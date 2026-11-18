@@ -7,14 +7,16 @@ describe("CredentialList", () => {
     render(
       <CredentialList
         label="Degrees"
-        items={[{
-          id: "d",
-          title: "Degree",
-          issuer: "University",
-          start: { iso: "2020-01", label: "Jan 2020" },
-          end: { iso: "2024-12", label: "Dec 2024" },
-          detail: "With honours",
-        }]}
+        items={[
+          {
+            id: "d",
+            title: "Degree",
+            issuer: "University",
+            start: { iso: "2020-01", label: "Jan 2020" },
+            end: { iso: "2024-12", label: "Dec 2024" },
+            detail: "With honours",
+          },
+        ]}
       />,
     );
 

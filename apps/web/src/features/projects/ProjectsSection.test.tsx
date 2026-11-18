@@ -32,7 +32,11 @@ function renderSection(locale: "en" | "es" = "en") {
 
 function SwitchToSpanish() {
   const { switchLocale } = useI18n();
-  return <button type="button" onClick={() => switchLocale("es")}>es</button>;
+  return (
+    <button type="button" onClick={() => switchLocale("es")}>
+      es
+    </button>
+  );
 }
 
 function renderWithSwitch() {
@@ -49,8 +53,8 @@ describe("ProjectsSection", () => {
 
   it("shows a busy skeleton, then the project list", async () => {
     let respond!: (response: Response) => void;
-    const fetchMock = stubFetch(() =>
-      new Promise<Response>((resolve) => (respond = resolve)) as never
+    const fetchMock = stubFetch(
+      () => new Promise<Response>((resolve) => (respond = resolve)) as never,
     );
     renderSection();
 
@@ -62,12 +66,15 @@ describe("ProjectsSection", () => {
     );
 
     await act(() =>
-      Promise.resolve(respond(jsonResponse({ projects: [project("alpha"), project("beta")] })))
+      Promise.resolve(respond(jsonResponse({ projects: [project("alpha"), project("beta")] }))),
     );
 
     const list = await screen.findByRole("list", { name: t.listLabel });
-    expect(within(list).getAllByRole("heading", { level: 3 }).map((h) => h.textContent))
-      .toEqual(["alpha", "beta"]);
+    expect(
+      within(list)
+        .getAllByRole("heading", { level: 3 })
+        .map((h) => h.textContent),
+    ).toEqual(["alpha", "beta"]);
     expect(document.querySelector("[aria-busy='true']")).toBeNull();
   });
 
@@ -107,7 +114,7 @@ describe("ProjectsSection", () => {
 
   it("refetches with the new language when the locale changes", async () => {
     const fetchMock = stubFetch((url) =>
-      jsonResponse({ projects: [project(url.endsWith("es") ? "proyecto" : "project")] })
+      jsonResponse({ projects: [project(url.endsWith("es") ? "proyecto" : "project")] }),
     );
     stubReducedMotion(true);
     visit("/en");
@@ -121,14 +128,15 @@ describe("ProjectsSection", () => {
       "/api/projects?lang=en",
       "/api/projects?lang=es",
     ]);
-    expect(screen.getByRole("list", { name: dictionaries.es.sections.projects.listLabel }))
-      .toBeInTheDocument();
+    expect(
+      screen.getByRole("list", { name: dictionaries.es.sections.projects.listLabel }),
+    ).toBeInTheDocument();
   });
 
   it("ignores a stale response that resolves after the locale changed", async () => {
     const pending: Record<string, (response: Response) => void> = {};
-    stubFetch((url) =>
-      new Promise<Response>((resolve) => (pending[url.slice(-2)] = resolve)) as never
+    stubFetch(
+      (url) => new Promise<Response>((resolve) => (pending[url.slice(-2)] = resolve)) as never,
     );
     stubReducedMotion(true);
     visit("/en");

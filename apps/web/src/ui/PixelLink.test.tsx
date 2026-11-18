@@ -6,7 +6,9 @@ describe("PixelLink", () => {
   it("renders an anchor with the button look and an optional primary fill", () => {
     render(
       <>
-        <PixelLink href="#a" variant="primary">Primary</PixelLink>
+        <PixelLink href="#a" variant="primary">
+          Primary
+        </PixelLink>
         <PixelLink href="#b">Secondary</PixelLink>
       </>,
     );

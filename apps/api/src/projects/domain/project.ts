@@ -42,9 +42,8 @@ function toProject(
     name: repository.name,
     description: override?.description?.[locale] ?? repository.description,
     url: repository.url,
-    homepageUrl: override?.homepageUrl !== undefined
-      ? override.homepageUrl
-      : repository.homepageUrl,
+    homepageUrl:
+      override?.homepageUrl !== undefined ? override.homepageUrl : repository.homepageUrl,
     languages: [...repository.languages],
     topics: repository.topics.filter((topic) => topic.toLowerCase() !== hiddenTopic),
     stars: repository.stars,
@@ -67,11 +66,12 @@ export function buildProjects(
   return repositories
     .map((repository) => ({ repository, override: overrideFor(overrides, repository.name) }))
     .filter(({ override }) => override?.hidden !== true)
-    .sort((a, b) =>
-      (a.override?.order ?? Infinity) - (b.override?.order ?? Infinity) ||
-      b.repository.stars - a.repository.stars ||
-      Date.parse(b.repository.updatedAt) - Date.parse(a.repository.updatedAt) ||
-      a.repository.name.localeCompare(b.repository.name)
+    .sort(
+      (a, b) =>
+        (a.override?.order ?? Infinity) - (b.override?.order ?? Infinity) ||
+        b.repository.stars - a.repository.stars ||
+        Date.parse(b.repository.updatedAt) - Date.parse(a.repository.updatedAt) ||
+        a.repository.name.localeCompare(b.repository.name),
     )
     .map(({ repository, override }) => toProject(repository, override, locale, hidden));
 }

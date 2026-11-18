@@ -32,7 +32,9 @@ export function ContactSection() {
         >
           {form.notice}
         </div>
-        {sent ? <PixelButton onClick={form.reset}>{copy.sendAnother}</PixelButton> : (
+        {sent ? (
+          <PixelButton onClick={form.reset}>{copy.sendAnother}</PixelButton>
+        ) : (
           <ContactForm
             labels={copy}
             values={form.values}

@@ -2,9 +2,9 @@ import { useState } from "react";
 import { ApiError, request } from "../../api/index.ts";
 import { type Dictionary, useI18n } from "../../i18n/index.ts";
 import {
-  codesFromServerDetails,
   type ContactField,
   type ContactValues,
+  codesFromServerDetails,
   EMPTY_VALUES,
   type FieldCodes,
   firstInvalidField,
@@ -118,11 +118,12 @@ export function useContactForm() {
     values,
     errors,
     status,
-    notice: status === "success"
-      ? copy.success
-      : failure && !staleFieldsNotice
-      ? failureMessage(failure, copy)
-      : null,
+    notice:
+      status === "success"
+        ? copy.success
+        : failure && !staleFieldsNotice
+          ? failureMessage(failure, copy)
+          : null,
     setValue,
     blur,
     submit,

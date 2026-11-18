@@ -30,7 +30,9 @@ test.describe("reduced motion", () => {
 test.describe("regular motion", () => {
   test.use({ reducedMotion: "no-preference" });
 
-  test("content below the fold starts hidden and appears once scrolled into view", async ({ page }) => {
+  test("content below the fold starts hidden and appears once scrolled into view", async ({
+    page,
+  }) => {
     await openSite(page, "en");
     const lastQuest = page.locator(".quest-log__item").last().locator(".quest");
     expect(await effectiveOpacity(lastQuest)).toBeLessThan(1);

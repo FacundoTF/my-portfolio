@@ -7,7 +7,11 @@ import { ThemeProvider } from "./ThemeProvider.tsx";
 
 function Toggle() {
   const { theme, toggleTheme } = useTheme();
-  return <button type="button" onClick={toggleTheme}>{theme}</button>;
+  return (
+    <button type="button" onClick={toggleTheme}>
+      {theme}
+    </button>
+  );
 }
 
 function renderToggle() {

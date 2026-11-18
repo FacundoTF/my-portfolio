@@ -18,33 +18,33 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - uses: denoland/setup-deno@v2
+      - uses: actions/setup-node@v6
         with:
-          deno-version: v2.9.x
-          # Caches the Deno and npm dependency directories, keyed on deno.lock.
-          cache: true
+          node-version: 22
+          # Caches the npm download directory, keyed on package-lock.json.
+          cache: npm
 
-      - name: Format
-        run: deno task fmt:check
+      - name: Install dependencies
+        run: npm ci
 
-      - name: Lint
-        run: deno task lint
+      - name: Format and lint
+        run: npx biome ci .
 
       - name: Type check
-        run: deno task check
+        run: npm run typecheck
 
       - name: Unit and integration tests
-        run: deno task test
+        run: npm test
 
       - name: Build
-        run: deno task build
+        run: npm run build
 
       - name: Install Playwright browser
-        run: deno task e2e:install --with-deps
+        run: npx playwright install --with-deps chromium
 
-      # The Playwright web server rebuilds the web app and starts the Oak server on its own.
+      # The Playwright web server rebuilds the output and serves it with Vercel's routing.
       - name: End-to-end tests
-        run: deno task e2e
+        run: npm run e2e
 
       - name: Upload Playwright report
         if: failure()

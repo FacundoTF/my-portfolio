@@ -5,6 +5,7 @@ export function SiteNav() {
   const { t } = useI18n();
   return (
     <nav aria-label={t.nav.label} className="site-nav">
+      {/* biome-ignore lint/a11y/noRedundantRoles: Safari drops list semantics with list-style: none. */}
       <ul role="list" className="site-nav__list">
         {SECTION_IDS.map((id) => (
           <li key={id}>

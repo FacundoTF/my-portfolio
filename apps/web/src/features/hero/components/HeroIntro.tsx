@@ -25,7 +25,9 @@ export function HeroIntro({ name, role, pitch, actions }: HeroIntroProps) {
       <p className="hero-intro__pitch">{pitch}</p>
       <div className="hero-intro__actions">
         {actions.map(({ label, href, variant }) => (
-          <PixelLink key={href} href={href} variant={variant}>{label}</PixelLink>
+          <PixelLink key={href} href={href} variant={variant}>
+            {label}
+          </PixelLink>
         ))}
       </div>
     </Reveal>

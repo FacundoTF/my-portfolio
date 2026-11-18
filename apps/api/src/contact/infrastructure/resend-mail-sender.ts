@@ -17,7 +17,7 @@ const deliveryFailed = (cause: unknown) =>
 async function describeRejection(response: Response): Promise<string> {
   const base = `Resend rejected the request with status ${response.status}`;
   try {
-    const body = await response.json() as { name?: unknown; message?: unknown };
+    const body = (await response.json()) as { name?: unknown; message?: unknown };
     const parts = [body.name, body.message].filter((part) => typeof part === "string");
     return parts.length > 0 ? `${base}: ${parts.join(": ")}` : base;
   } catch {
@@ -31,9 +31,11 @@ export class ResendMailSender implements MailSender {
   readonly #fetch: typeof fetch;
   readonly #timeoutMs: number;
 
-  constructor(
-    { apiKey, fetch = globalThis.fetch, timeoutMs = DEFAULT_TIMEOUT_MS }: ResendMailSenderOptions,
-  ) {
+  constructor({
+    apiKey,
+    fetch = globalThis.fetch,
+    timeoutMs = DEFAULT_TIMEOUT_MS,
+  }: ResendMailSenderOptions) {
     this.#apiKey = apiKey;
     this.#fetch = fetch;
     this.#timeoutMs = timeoutMs;

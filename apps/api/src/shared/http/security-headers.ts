@@ -1,4 +1,4 @@
-import type { Middleware } from "@oak/oak";
+import type { MiddlewareHandler } from "hono";
 import type { AppEnv } from "../config/env.ts";
 
 const CONTENT_SECURITY_POLICY = [
@@ -23,18 +23,28 @@ const PERMISSIONS_POLICY = [
 
 const ONE_YEAR_SECONDS = 31_536_000;
 
-/** Headers are set before `next()` so they also apply to responses produced by error handling. */
-export function securityHeaders(appEnv: AppEnv): Middleware {
-  return async (ctx, next) => {
-    const { headers } = ctx.response;
-    headers.set("Content-Security-Policy", CONTENT_SECURITY_POLICY);
-    headers.set("X-Content-Type-Options", "nosniff");
-    headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
-    headers.set("Permissions-Policy", PERMISSIONS_POLICY);
-    headers.set("Cross-Origin-Opener-Policy", "same-origin");
-    if (appEnv === "production") {
-      headers.set("Strict-Transport-Security", `max-age=${ONE_YEAR_SECONDS}; includeSubDomains`);
-    }
+/**
+ * Security headers for every response. Shared by the API middleware and the Vercel routing config
+ * (`scripts/build-output.ts`), so static files and API responses carry the same policy.
+ */
+export function securityHeaderValues(appEnv: AppEnv): Record<string, string> {
+  return {
+    "Content-Security-Policy": CONTENT_SECURITY_POLICY,
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": PERMISSIONS_POLICY,
+    "Cross-Origin-Opener-Policy": "same-origin",
+    ...(appEnv === "production"
+      ? { "Strict-Transport-Security": `max-age=${ONE_YEAR_SECONDS}; includeSubDomains` }
+      : {}),
+  };
+}
+
+/** Applied after `next()`, so responses produced by the error handler carry them too. */
+export function securityHeaders(appEnv: AppEnv): MiddlewareHandler {
+  const values = Object.entries(securityHeaderValues(appEnv));
+  return async (c, next) => {
     await next();
+    for (const [name, value] of values) c.res.headers.set(name, value);
   };
 }

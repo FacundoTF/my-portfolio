@@ -2,7 +2,7 @@ import { EMAIL_MAX_LENGTH, MESSAGE_MAX_LENGTH, NAME_MAX_LENGTH } from "@portfoli
 import { type FormEvent, useRef } from "react";
 import type { Dictionary } from "../../../i18n/index.ts";
 import { PixelButton } from "../../../ui/index.ts";
-import type { ContactField as FieldName, ContactValues } from "../validation.ts";
+import type { ContactValues, ContactField as FieldName } from "../validation.ts";
 import { ContactField } from "./ContactField.tsx";
 import "./ContactForm.css";
 
@@ -21,9 +21,15 @@ interface ContactFormProps {
 
 type Control = HTMLInputElement | HTMLTextAreaElement;
 
-export function ContactForm(
-  { labels, values, errors, submitting, onChange, onBlur, onSubmit }: ContactFormProps,
-) {
+export function ContactForm({
+  labels,
+  values,
+  errors,
+  submitting,
+  onChange,
+  onBlur,
+  onSubmit,
+}: ContactFormProps) {
   const controls = useRef<Partial<Record<FieldName, Control | null>>>({});
   const bind = (field: FieldName) => (element: Control | null) => {
     controls.current[field] = element;
@@ -70,11 +76,9 @@ export function ContactForm(
         autoComplete="off"
         multiline={{ counterLabel: labels.fields.characters }}
       />
-      {
-        /* Honeypot. It stays rendered, only moved off-screen, because bots that skip
+      {/* Honeypot. It stays rendered, only moved off-screen, because bots that skip
           `display: none` fields would never trip a trap hidden that way. It has no label and sits
-          in an aria-hidden wrapper with tabIndex -1, so people and assistive tech never reach it. */
-      }
+          in an aria-hidden wrapper with tabIndex -1, so people and assistive tech never reach it. */}
       <div aria-hidden="true" className="contact-form__trap">
         <input
           type="text"

@@ -1,4 +1,3 @@
-import type { Context } from "@oak/oak";
 import { AppError } from "../errors.ts";
 
 export const MAX_JSON_BODY_BYTES = 16 * 1024;
@@ -15,10 +14,10 @@ const tooLarge = () =>
  * `maxBytes` (declared length first, then counted while streaming), 400 when it is not valid JSON.
  */
 export async function readJsonBody(
-  ctx: Pick<Context, "request">,
+  request: Request,
   maxBytes: number = MAX_JSON_BODY_BYTES,
 ): Promise<unknown> {
-  const { headers, body } = ctx.request;
+  const { headers, body } = request;
 
   if (!isJson(headers.get("content-type"))) {
     throw new AppError("unsupported_media_type", "Content-Type must be application/json");
@@ -26,9 +25,9 @@ export async function readJsonBody(
   const declared = Number(headers.get("content-length"));
   if (declared > maxBytes) throw tooLarge();
 
-  const chunks: Uint8Array<ArrayBuffer>[] = [];
+  const chunks: Uint8Array[] = [];
   let received = 0;
-  const reader = body.stream?.getReader();
+  const reader = body?.getReader();
   while (reader) {
     const { done, value } = await reader.read();
     if (done) break;
@@ -41,10 +40,13 @@ export async function readJsonBody(
   }
 
   try {
-    const text = new TextDecoder("utf-8", { fatal: true }).decode(
-      await new Blob(chunks).arrayBuffer(),
-    );
-    return JSON.parse(text);
+    const bytes = new Uint8Array(received);
+    let offset = 0;
+    for (const chunk of chunks) {
+      bytes.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+    return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
   } catch (cause) {
     throw new AppError("bad_request", "Request body must be valid JSON", { cause });
   }

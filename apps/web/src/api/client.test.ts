@@ -16,8 +16,9 @@ describe("request", () => {
   it("sends a JSON body with its content type", async () => {
     const fetchMock = stubFetch(() => jsonResponse({ status: "accepted" }, { status: 202 }));
 
-    await expect(request("/api/contact", { method: "POST", body: { name: "Ada" } }))
-      .resolves.toEqual({ status: "accepted" });
+    await expect(
+      request("/api/contact", { method: "POST", body: { name: "Ada" } }),
+    ).resolves.toEqual({ status: "accepted" });
 
     const [, init] = fetchMock.mock.calls[0]!;
     expect(init?.method).toBe("POST");
@@ -31,7 +32,7 @@ describe("request", () => {
       jsonResponse(
         { error: { code: "validation_error", message: "Request validation failed", details } },
         { status: 400 },
-      )
+      ),
     );
 
     const error = await request("/api/contact").catch((caught: unknown) => caught);
@@ -90,10 +91,11 @@ describe("request", () => {
 
   it("lets an abort through untouched and forwards the signal", async () => {
     const controller = new AbortController();
-    const fetchMock = stubFetch((_url, init) =>
-      new Promise<Response>((_resolve, reject) => {
-        init?.signal?.addEventListener("abort", () => reject(init.signal?.reason));
-      }) as unknown as Response
+    const fetchMock = stubFetch(
+      (_url, init) =>
+        new Promise<Response>((_resolve, reject) => {
+          init?.signal?.addEventListener("abort", () => reject(init.signal?.reason));
+        }) as unknown as Response,
     );
 
     const pending = request("/api/projects", { signal: controller.signal });

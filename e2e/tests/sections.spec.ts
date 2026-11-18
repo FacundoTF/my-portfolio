@@ -10,8 +10,9 @@ for (const locale of ["es", "en"] as const satisfies readonly Locale[]) {
       for (const id of SECTIONS) {
         const section = page.locator(`section#${id}`);
         await expect(section).toHaveCount(1);
-        await expect(section.getByRole("heading", { name: COPY[locale].headings[id] }))
-          .toBeVisible();
+        await expect(
+          section.getByRole("heading", { name: COPY[locale].headings[id] }),
+        ).toBeVisible();
       }
     });
 

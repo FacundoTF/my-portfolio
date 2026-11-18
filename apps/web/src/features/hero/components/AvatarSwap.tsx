@@ -60,16 +60,9 @@ export function AvatarSwap({ sources, alt, size }: AvatarSwapProps) {
       {wipe > 0 && !reduceMotion && (
         // A new key restarts the CSS animation on every swap.
         <div key={wipe} className="avatar-swap__wipe" aria-hidden="true">
-          {Array.from(
-            { length: BANDS },
-            (_, i) => (
-              <span
-                key={i}
-                className="avatar-swap__band"
-                style={{ "--band": i } as CSSProperties}
-              />
-            ),
-          )}
+          {Array.from({ length: BANDS }, (_, i) => (
+            <span key={i} className="avatar-swap__band" style={{ "--band": i } as CSSProperties} />
+          ))}
         </div>
       )}
     </div>

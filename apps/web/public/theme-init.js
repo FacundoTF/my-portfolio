@@ -1,6 +1,6 @@
 // Runs before first paint to avoid a flash of the wrong theme. External file: the CSP forbids
 // inline scripts. Keep the storage key and values in sync with src/theme/theme.ts.
-(function () {
+(() => {
   try {
     let theme = localStorage.getItem("theme");
     if (theme !== "light" && theme !== "dark") {

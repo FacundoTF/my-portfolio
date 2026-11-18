@@ -90,10 +90,13 @@ export class GithubProjectSource implements ProjectSource {
   readonly #fetch: typeof fetch;
   readonly #timeoutMs: number;
 
-  constructor(
-    { username, topic, token = null, fetch = globalThis.fetch, timeoutMs = DEFAULT_TIMEOUT_MS }:
-      GithubProjectSourceOptions,
-  ) {
+  constructor({
+    username,
+    topic,
+    token = null,
+    fetch = globalThis.fetch,
+    timeoutMs = DEFAULT_TIMEOUT_MS,
+  }: GithubProjectSourceOptions) {
     this.#username = username;
     this.#topic = topic.toLowerCase();
     this.#token = token;
@@ -103,26 +106,30 @@ export class GithubProjectSource implements ProjectSource {
 
   async fetchRepositories(): Promise<RepositorySnapshot[]> {
     const repositories = await this.#get(
-      `/users/${
-        encodeURIComponent(this.#username)
-      }/repos?per_page=${PAGE_SIZE}&type=owner&sort=updated`,
+      `/users/${encodeURIComponent(
+        this.#username,
+      )}/repos?per_page=${PAGE_SIZE}&type=owner&sort=updated`,
       responseSchema,
     );
 
-    const selected = repositories.filter((repository) =>
-      !repository.fork && !repository.archived &&
-      repository.topics.some((topic) => topic.toLowerCase() === this.#topic)
+    const selected = repositories.filter(
+      (repository) =>
+        !repository.fork &&
+        !repository.archived &&
+        repository.topics.some((topic) => topic.toLowerCase() === this.#topic),
     );
 
-    // One request per selected repository; a portfolio has few, and the KV cache absorbs repeats.
-    return await Promise.all(selected.map(async (repository) => {
-      const owner = repository.owner?.login ?? this.#username;
-      const bytesByLanguage = await this.#get(
-        `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repository.name)}/languages`,
-        languagesSchema,
-      );
-      return toSnapshot(repository, sortLanguages(bytesByLanguage, repository.language ?? null));
-    }));
+    // One request per selected repository; a portfolio has few, and the projects cache absorbs repeats.
+    return await Promise.all(
+      selected.map(async (repository) => {
+        const owner = repository.owner?.login ?? this.#username;
+        const bytesByLanguage = await this.#get(
+          `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repository.name)}/languages`,
+          languagesSchema,
+        );
+        return toSnapshot(repository, sortLanguages(bytesByLanguage, repository.language ?? null));
+      }),
+    );
   }
 
   /** GETs one GitHub path and validates the JSON body; every failure becomes `upstream_error`. */

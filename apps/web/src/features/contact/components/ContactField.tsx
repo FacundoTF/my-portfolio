@@ -22,8 +22,8 @@ export function ContactField(props: ContactFieldProps) {
   const id = useId();
   const errorId = `${id}-error`;
   const counterId = `${id}-count`;
-  const describedBy = [error ? errorId : null, multiline ? counterId : null]
-    .filter(Boolean).join(" ") || undefined;
+  const describedBy =
+    [error ? errorId : null, multiline ? counterId : null].filter(Boolean).join(" ") || undefined;
   const shared = {
     id,
     name,
@@ -48,7 +48,11 @@ export function ContactField(props: ContactFieldProps) {
           {value.length} / {maxLength} {multiline.counterLabel}
         </p>
       )}
-      {error && <p id={errorId} className="contact-field__error">{error}</p>}
+      {error && (
+        <p id={errorId} className="contact-field__error">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

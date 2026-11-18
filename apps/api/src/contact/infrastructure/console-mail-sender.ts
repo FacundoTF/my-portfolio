@@ -1,5 +1,5 @@
-import type { MailSender, OutgoingMail } from "../application/ports.ts";
 import type { Logger } from "../../shared/http/logger.ts";
+import type { MailSender, OutgoingMail } from "../application/ports.ts";
 
 /** Development stand-in used when no Resend API key is configured: prints the mail instead. */
 export class ConsoleMailSender implements MailSender {

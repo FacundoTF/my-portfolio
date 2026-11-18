@@ -5,6 +5,7 @@ import { PixelButton } from "../ui/index.ts";
 export function LanguageSwitch() {
   const { locale, t, switchLocale } = useI18n();
   return (
+    // biome-ignore lint/a11y/useSemanticElements: a labelled group of toggle buttons, not a form fieldset.
     <div role="group" aria-label={t.language.label} className="language-switch">
       {LOCALES.map((option) => (
         <PixelButton

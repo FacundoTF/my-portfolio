@@ -1,12 +1,19 @@
-import type { Context } from "@oak/oak";
+import { getConnInfo } from "@hono/node-server/conninfo";
+import type { Context } from "hono";
 
 export const UNKNOWN_CLIENT_IP = "unknown";
 
 /**
- * Returns the connection's remote address as seen by Oak. Forwarded headers are deliberately not
- * trusted: they are client-controlled unless a known proxy overwrites them, and callers use this
- * value for rate limiting.
+ * Returns the caller's IP for rate limiting. Behind Vercel (`trustProxy`) it is `x-real-ip`, which
+ * Vercel's edge overwrites on every request, so clients cannot spoof it. Anywhere else forwarded
+ * headers are client-controlled and ignored: the socket's remote address is used instead.
  */
-export function getClientIp(ctx: Pick<Context, "request">): string {
-  return ctx.request.ip || UNKNOWN_CLIENT_IP;
+export function getClientIp(c: Context, trustProxy: boolean): string {
+  if (trustProxy) return c.req.header("x-real-ip")?.trim() || UNKNOWN_CLIENT_IP;
+  try {
+    return getConnInfo(c).remote.address || UNKNOWN_CLIENT_IP;
+  } catch {
+    // No Node socket, e.g. `app.request()` in tests.
+    return UNKNOWN_CLIENT_IP;
+  }
 }

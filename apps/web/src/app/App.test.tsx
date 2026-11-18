@@ -54,8 +54,9 @@ describe("App controls", () => {
     await userEvent.click(screen.getByRole("button", { name: "English" }));
 
     expect(location.pathname + location.hash).toBe("/en#projects");
-    expect(screen.getByRole("heading", { name: dictionaries.en.sections.skills.heading }))
-      .toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: dictionaries.en.sections.skills.heading }),
+    ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "English" })).toHaveAttribute("aria-current", "true");
     expect(screen.getByRole("button", { name: "Español" })).not.toHaveAttribute("aria-current");
   });

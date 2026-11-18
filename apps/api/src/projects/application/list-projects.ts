@@ -1,6 +1,6 @@
 import type { Locale, Project } from "@portfolio/shared";
 import type { Logger } from "../../shared/http/logger.ts";
-import { buildProjects } from "../domain/project.ts";
+import { buildProjects, type RepositorySnapshot } from "../domain/project.ts";
 import type {
   CachedRepositories,
   OverridesRepository,
@@ -39,10 +39,15 @@ export class ListProjects {
   readonly #ttlMs: number;
   readonly #now: () => number;
 
-  constructor(
-    { source, cache, overrides, logger, cacheTtlSeconds, hiddenTopic, now = Date.now }:
-      ListProjectsDeps,
-  ) {
+  constructor({
+    source,
+    cache,
+    overrides,
+    logger,
+    cacheTtlSeconds,
+    hiddenTopic,
+    now = Date.now,
+  }: ListProjectsDeps) {
     this.#source = source;
     this.#cache = cache;
     this.#overrides = overrides;
@@ -61,7 +66,7 @@ export class ListProjects {
     const cached = await this.#readCache();
     if (cached && this.#now() - cached.fetchedAt < this.#ttlMs) return cached.repositories;
 
-    let repositories;
+    let repositories: RepositorySnapshot[];
     try {
       repositories = await this.#source.fetchRepositories();
     } catch (error) {

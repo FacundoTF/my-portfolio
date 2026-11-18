@@ -34,8 +34,11 @@ describe.each(["en", "es"] as const)("ProjectCard (%s)", (locale) => {
     expect(screen.getByRole("heading", { level: 3, name: project.name })).toBeInTheDocument();
     expect(screen.getByText(project.description!)).toBeInTheDocument();
     const chips = screen.getByRole("list", { name: labels.topics });
-    expect(within(chips).getAllByRole("listitem").map((item) => item.textContent))
-      .toEqual(["TypeScript", "CSS", "react"]);
+    expect(
+      within(chips)
+        .getAllByRole("listitem")
+        .map((item) => item.textContent),
+    ).toEqual(["TypeScript", "CSS", "react"]);
     expect(screen.getByText(`${labels.stars}:`)).toBeInTheDocument();
     expect(screen.getByText(/12/)).toBeInTheDocument();
   });
@@ -47,8 +50,11 @@ describe.each(["en", "es"] as const)("ProjectCard (%s)", (locale) => {
     });
 
     const chips = screen.getByRole("list", { name: labels.topics });
-    expect(within(chips).getAllByRole("listitem").map((item) => item.textContent))
-      .toEqual(["TypeScript", "HTML", "Deno"]);
+    expect(
+      within(chips)
+        .getAllByRole("listitem")
+        .map((item) => item.textContent),
+    ).toEqual(["TypeScript", "HTML", "Deno"]);
   });
 
   it("falls back to a translated text when there is no description", () => {

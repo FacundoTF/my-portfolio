@@ -12,16 +12,13 @@ export function ProjectsSkeleton({ label }: { label: string }) {
         <VisuallyHidden>{label}</VisuallyHidden>
       </p>
       <div aria-hidden="true" className="project-list">
-        {Array.from(
-          { length: PLACEHOLDER_COUNT },
-          (_, index) => (
-            <PixelCard key={index} className="skeleton">
-              <span className="skeleton__bar skeleton__bar--title" />
-              <span className="skeleton__bar" />
-              <span className="skeleton__bar skeleton__bar--short" />
-            </PixelCard>
-          ),
-        )}
+        {Array.from({ length: PLACEHOLDER_COUNT }, (_, index) => (
+          <PixelCard key={index} className="skeleton">
+            <span className="skeleton__bar skeleton__bar--title" />
+            <span className="skeleton__bar" />
+            <span className="skeleton__bar skeleton__bar--short" />
+          </PixelCard>
+        ))}
       </div>
     </div>
   );

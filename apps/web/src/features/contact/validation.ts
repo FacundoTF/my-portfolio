@@ -39,9 +39,10 @@ export function validateContact(values: ContactValues): ValidationResult {
 
 /** Reads the `details.issues` of a server `validation_error`, keeping only known fields. */
 export function codesFromServerDetails(details: unknown): FieldCodes {
-  const issues = typeof details === "object" && details !== null && "issues" in details
-    ? details.issues
-    : undefined;
+  const issues =
+    typeof details === "object" && details !== null && "issues" in details
+      ? details.issues
+      : undefined;
   const codes: FieldCodes = {};
   if (!Array.isArray(issues)) return codes;
   for (const issue of issues as unknown[]) {

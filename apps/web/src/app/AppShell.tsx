@@ -14,7 +14,9 @@ export function AppShell() {
   const { t } = useI18n();
   return (
     <>
-      <a href="#main" className="skip-link">{t.skipLink}</a>
+      <a href="#main" className="skip-link">
+        {t.skipLink}
+      </a>
       <Header />
       <main id="main" className="site-main">
         <HeroSection />

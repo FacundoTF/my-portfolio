@@ -1,0 +1,13 @@
+{
+  "name": "@portfolio/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@hono/node-server": "^2.1.9",
+    "@portfolio/shared": "*",
+    "@upstash/redis": "^1.41.0",
+    "hono": "^4.13.19",
+    "zod": "^4.6.5"
+  }
+}

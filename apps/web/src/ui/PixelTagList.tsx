@@ -12,12 +12,17 @@ interface PixelTagListProps {
 export function PixelTagList({ items, label, labelledBy, className }: PixelTagListProps) {
   return (
     <ul
+      // biome-ignore lint/a11y/noRedundantRoles: Safari drops list semantics with list-style: none.
       role="list"
       aria-label={label}
       aria-labelledby={labelledBy}
       className={className ? `pixel-tags ${className}` : "pixel-tags"}
     >
-      {items.map((item) => <li key={item} className="pixel-tag">{item}</li>)}
+      {items.map((item) => (
+        <li key={item} className="pixel-tag">
+          {item}
+        </li>
+      ))}
     </ul>
   );
 }
