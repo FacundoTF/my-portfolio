@@ -20,7 +20,6 @@ const repositorySchema = z.object({
   owner: z.object({ login: z.string() }).optional(),
   topics: z.array(z.string()).default([]),
   stargazers_count: z.number().int().nonnegative(),
-  fork: z.boolean(),
   archived: z.boolean(),
   pushed_at: z.string().nullish(),
   updated_at: z.string(),
@@ -112,9 +111,10 @@ export class GithubProjectSource implements ProjectSource {
       responseSchema,
     );
 
+    // Forks are kept: the topic is an explicit opt-in, so a fork the owner tagged (e.g. one of an
+    // organization's repository they contribute to) belongs in the portfolio like any other.
     const selected = repositories.filter(
       (repository) =>
-        !repository.fork &&
         !repository.archived &&
         repository.topics.some((topic) => topic.toLowerCase() === this.#topic),
     );

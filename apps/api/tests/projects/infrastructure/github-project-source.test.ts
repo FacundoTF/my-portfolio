@@ -82,7 +82,7 @@ test("sends the token as a bearer credential when configured", async () => {
   expect(calls[0]!.headers.get("authorization")).toEqual("Bearer ghp_secret");
 });
 
-test("keeps only non-fork, non-archived repositories with the topic", async () => {
+test("keeps only non-archived repositories with the topic, forks included", async () => {
   const { fetch } = githubFetch([
     githubRepo({ name: "kept" }),
     githubRepo({ name: "fork", fork: true }),
@@ -94,7 +94,11 @@ test("keeps only non-fork, non-archived repositories with the topic", async () =
 
   const repositories = await source(fetch).fetchRepositories();
 
-  expect(repositories.map((repository) => repository.name)).toEqual(["kept", "case-insensitive"]);
+  expect(repositories.map((repository) => repository.name)).toEqual([
+    "kept",
+    "fork",
+    "case-insensitive",
+  ]);
 });
 
 test("maps a repository to a locale-independent snapshot", async () => {
