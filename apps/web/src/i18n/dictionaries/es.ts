@@ -26,7 +26,6 @@ export const es: Dictionary = {
       card: {
         noDescription: "Aún sin descripción.",
         topics: "Lenguajes y temas",
-        stars: "Estrellas",
         updated: "Actualizado",
         repository: "Código fuente",
         repositoryHint: "se abre GitHub en una pestaña nueva",

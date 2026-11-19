@@ -28,7 +28,7 @@ function renderCard(locale: "en" | "es", overrides: Partial<Project> = {}) {
 describe.each(["en", "es"] as const)("ProjectCard (%s)", (locale) => {
   const labels = dictionaries[locale].sections.projects.card;
 
-  it("shows name, description, every language then the topics as chips, and stars", () => {
+  it("shows name, description, every language then the topics as chips, without a star count", () => {
     renderCard(locale);
 
     expect(screen.getByRole("heading", { level: 3, name: project.name })).toBeInTheDocument();
@@ -39,8 +39,8 @@ describe.each(["en", "es"] as const)("ProjectCard (%s)", (locale) => {
         .getAllByRole("listitem")
         .map((item) => item.textContent),
     ).toEqual(["TypeScript", "CSS", "react"]);
-    expect(screen.getByText(`${labels.stars}:`)).toBeInTheDocument();
-    expect(screen.getByText(/12/)).toBeInTheDocument();
+    expect(screen.queryByText("★")).not.toBeInTheDocument();
+    expect(screen.queryByText(/12/)).not.toBeInTheDocument();
   });
 
   it("does not repeat a topic that matches a language, ignoring case", () => {
