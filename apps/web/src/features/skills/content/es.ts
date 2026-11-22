@@ -1,42 +1,76 @@
-// Provisional content: sample copy to be replaced by the owner. Keep `en.ts` in sync with this file.
+// Keep `en.ts` in sync with this file.
 import type { SkillsContent } from "./types.ts";
 
 export const es: SkillsContent = {
   groups: [
     {
-      id: "frontend",
-      title: "Frontend",
-      skills: ["TypeScript", "React", "Angular", "Vite"],
-    },
-    {
       id: "backend",
       title: "Backend",
-      skills: ["Java", "Deno", "Node.js", "SQL Server", "PostgreSQL", "Zod"],
+      skills: [
+        "Java",
+        "Spring Boot",
+        "Spring Data JPA",
+        "Spring Security",
+        "Node.js",
+        "Express",
+        "C# .NET",
+        "Python",
+        "APIs REST",
+        "Deno",
+        "Zod",
+      ],
+    },
+    {
+      id: "frontend",
+      title: "Frontend",
+      skills: ["TypeScript", "Angular", "React", "Vite", "HTML", "CSS"],
+    },
+    {
+      id: "databases",
+      title: "Bases de datos",
+      skills: ["SQL", "PostgreSQL", "SQL Server", "Supabase"],
+    },
+    {
+      id: "cloud-devops",
+      title: "Cloud y DevOps",
+      skills: [
+        "AWS (EC2, Elastic IP)",
+        "Nginx (proxy inverso)",
+        "Docker",
+        "Git",
+        "GitHub Actions",
+        "Linux",
+        "DNS (DuckDNS)",
+      ],
     },
     {
       id: "testing",
       title: "Testing",
-      skills: ["JUnit", "Mockito", "Playwright", "React Testing Library", "Selenium"],
-    },
-    {
-      id: "spring-eco",
-      title: "Ecosistema Spring",
-      skills: ["Spring Boot", "Spring Data", "Spring Security"],
-    },
-    {
-      id: "tooling",
-      title: "Herramientas y DevOps",
-      skills: ["Git", "GitHub Actions", "Docker", "Gentle-AI", "Claude Code", "Selenium"],
-    },
-    {
-      id: "practices",
-      title: "Buenas prácticas",
       skills: [
-        "Arquitectura limpia",
-        "Arquitectura hexagonal",
+        "JUnit",
+        "Mockito",
+        "Playwright",
+        "React Testing Library",
+        "Selenium",
         "Desarrollo guiado por pruebas (TDD)",
-        "Patrones de diseño",
       ],
+    },
+    {
+      id: "architecture",
+      title: "Arquitectura",
+      skills: [
+        "Clean Architecture",
+        "Arquitectura hexagonal",
+        "Screaming Architecture",
+        "MVC",
+        "Patrones de diseño",
+        "Buenas prácticas de diseño de sistemas",
+      ],
+    },
+    {
+      id: "ai-automation",
+      title: "IA y automatización",
+      skills: ["n8n", "Claude Code", "Gentle-AI"],
     },
   ],
 };

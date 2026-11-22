@@ -39,4 +39,18 @@ describe("CredentialList", () => {
     expect(screen.getByText("Dec 2020")).toHaveAttribute("datetime", "2020-12");
     expect(screen.getByText("Dec 2020").parentElement).toHaveTextContent(/^Dec 2020$/);
   });
+
+  it("shows the present label for a credential still in progress", () => {
+    render(
+      <CredentialList
+        label="Courses"
+        presentLabel="Present"
+        items={[
+          { id: "c", title: "Course", start: { iso: "2026-10", label: "Oct 2026" }, end: null },
+        ]}
+      />,
+    );
+
+    expect(screen.getByText("Oct 2026").parentElement).toHaveTextContent(/^Oct 2026 – Present$/);
+  });
 });
