@@ -16,12 +16,14 @@ export const en: SkillsContent = {
         "C# .NET",
         "Python",
         "REST APIs",
+        "Deno",
+        "Zod",
       ],
     },
     {
       id: "frontend",
       title: "Frontend",
-      skills: ["TypeScript", "Angular", "React", "HTML", "CSS"],
+      skills: ["TypeScript", "Angular", "React", "Vite", "HTML", "CSS"],
     },
     {
       id: "databases",
@@ -44,7 +46,14 @@ export const en: SkillsContent = {
     {
       id: "testing",
       title: "Testing",
-      skills: ["JUnit", "Mockito", "Playwright", "React Testing Library"],
+      skills: [
+        "JUnit",
+        "Mockito",
+        "Playwright",
+        "React Testing Library",
+        "Selenium",
+        "Test-driven development (TDD)",
+      ],
     },
     {
       id: "architecture",
@@ -54,13 +63,14 @@ export const en: SkillsContent = {
         "Hexagonal Architecture",
         "Screaming Architecture",
         "MVC",
+        "Design patterns",
         "Software design best practices",
       ],
     },
     {
       id: "ai-automation",
       title: "AI & Automation",
-      skills: ["n8n", "Claude Code"],
+      skills: ["n8n", "Claude Code", "Gentle-AI"],
     },
   ],
 };
