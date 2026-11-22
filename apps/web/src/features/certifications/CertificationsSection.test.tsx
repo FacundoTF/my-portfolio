@@ -26,7 +26,9 @@ describe.each(["en", "es"] as const)("CertificationsSection (%s)", (locale) => {
       expect(
         within(list).getByRole("heading", { level: 3, name: entry.title }),
       ).toBeInTheDocument();
-      expect(within(list).getByText(entry.end.label)).toHaveAttribute("datetime", entry.end.iso);
+      if (entry.end) {
+        expect(within(list).getByText(entry.end.label)).toHaveAttribute("datetime", entry.end.iso);
+      }
     }
   });
 });

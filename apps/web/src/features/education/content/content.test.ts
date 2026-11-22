@@ -7,7 +7,7 @@ describe("education content", () => {
       educationContent[locale].entries.map((entry) => ({
         id: entry.id,
         start: entry.start?.iso ?? null,
-        end: entry.end.iso,
+        end: entry.end?.iso ?? null,
       }));
     expect(shape("es")).toEqual(shape("en"));
     expect(educationContent.en.entries.length).toBeGreaterThanOrEqual(1);
@@ -16,7 +16,8 @@ describe("education content", () => {
   it("uses ISO year-month dates", () => {
     for (const { entries } of Object.values(educationContent)) {
       for (const entry of entries) {
-        expect(entry.end.iso).toMatch(/^\d{4}-\d{2}$/);
+        if (entry.end) expect(entry.end.iso).toMatch(/^\d{4}-\d{2}$/);
+        else expect(entry.start).toBeDefined();
         if (entry.start) expect(entry.start.iso).toMatch(/^\d{4}-\d{2}$/);
       }
     }

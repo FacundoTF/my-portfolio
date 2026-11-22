@@ -5,10 +5,10 @@ export const es: CertificationsContent = {
   entries: [
     {
       id: "b2-first",
-      title: "B2 First",
+      title: "Cambridge B2 First (FCE)",
       issuer: "Asociación Rosarina de Cultura Inglesa",
       end: { iso: "2021-12", label: "Diciembre 2021" },
-      detail: "Puntaje: 168",
+      detail: "Inglés B2 · Puntaje: 168",
     },
   ],
 };

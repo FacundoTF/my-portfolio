@@ -4,5 +4,17 @@
       "es": "Proyecto de la asignatura DAW. Integrantes: Nahuel Cardu y Facundo Farneda",
       "en": "Web Application Development (DAW) course project, built with Nahuel Cardu"
     }
+  },
+  "BuildLand-BackEnd": {
+    "description": {
+      "es": "Backend de Buildland, plataforma B2B que conecta a una distribuidora de materiales de construcción con potenciales clientes. Spring Boot, Spring Security, SQL Server, JUnit y Mockito.",
+      "en": "Backend for Buildland, a B2B platform connecting a construction materials distributor with potential customers. Spring Boot, Spring Security, SQL Server, JUnit and Mockito."
+    }
+  },
+  "BuildLand-FrontEnd": {
+    "description": {
+      "es": "Frontend en Angular de Buildland, plataforma B2B que conecta a una distribuidora de materiales de construcción con potenciales clientes.",
+      "en": "Angular frontend for Buildland, a B2B platform connecting a construction materials distributor with potential customers."
+    }
   }
 }

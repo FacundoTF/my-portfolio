@@ -15,10 +15,12 @@ export interface SiteMeta {
 export const SITE_META: Readonly<Record<Locale, SiteMeta>> = {
   en: {
     title: "Facundo Farneda | Developer portfolio",
-    description: "Portfolio of Facundo Farneda: projects, skills and experience.",
+    description:
+      "Portfolio of Facundo Farneda, Information Systems Engineer and Java backend developer: projects, skills and experience.",
   },
   es: {
     title: "Facundo Farneda | Portfolio de desarrollo",
-    description: "Portfolio de Facundo Farneda: proyectos, habilidades y experiencia.",
+    description:
+      "Portfolio de Facundo Farneda, Ingeniero en Sistemas Informáticos y desarrollador backend Java: proyectos, habilidades y experiencia.",
   },
 };

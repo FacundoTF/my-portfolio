@@ -40,7 +40,12 @@ export const en = {
       present: "Present",
       techLabel: "Technologies",
     },
-    education: { nav: "Education", heading: "Education", listLabel: "Degrees and studies" },
+    education: {
+      nav: "Education",
+      heading: "Education",
+      listLabel: "Degrees and studies",
+      present: "Present",
+    },
     certifications: {
       nav: "Certifications",
       heading: "Certifications",

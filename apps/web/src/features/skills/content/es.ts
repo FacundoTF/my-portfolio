@@ -1,42 +1,66 @@
-// Provisional content: sample copy to be replaced by the owner. Keep `en.ts` in sync with this file.
+// Keep `en.ts` in sync with this file.
 import type { SkillsContent } from "./types.ts";
 
 export const es: SkillsContent = {
   groups: [
     {
-      id: "frontend",
-      title: "Frontend",
-      skills: ["TypeScript", "React", "Angular", "Vite"],
-    },
-    {
       id: "backend",
       title: "Backend",
-      skills: ["Java", "Deno", "Node.js", "SQL Server", "PostgreSQL", "Zod"],
+      skills: [
+        "Java",
+        "Spring Boot",
+        "Spring Data JPA",
+        "Spring Security",
+        "Node.js",
+        "Express",
+        "C# .NET",
+        "Python",
+        "APIs REST",
+      ],
+    },
+    {
+      id: "frontend",
+      title: "Frontend",
+      skills: ["TypeScript", "Angular", "React", "HTML", "CSS"],
+    },
+    {
+      id: "databases",
+      title: "Bases de datos",
+      skills: ["SQL", "PostgreSQL", "SQL Server", "Supabase"],
+    },
+    {
+      id: "cloud-devops",
+      title: "Cloud y DevOps",
+      skills: [
+        "AWS (EC2, Elastic IP)",
+        "Nginx (proxy inverso)",
+        "Docker",
+        "Git",
+        "GitHub Actions",
+        "Linux",
+        "DNS (DuckDNS)",
+      ],
     },
     {
       id: "testing",
       title: "Testing",
-      skills: ["JUnit", "Mockito", "Playwright", "React Testing Library", "Selenium"],
+      skills: ["JUnit", "Mockito", "Playwright", "React Testing Library"],
     },
     {
-      id: "spring-eco",
-      title: "Ecosistema Spring",
-      skills: ["Spring Boot", "Spring Data", "Spring Security"],
-    },
-    {
-      id: "tooling",
-      title: "Herramientas y DevOps",
-      skills: ["Git", "GitHub Actions", "Docker", "Gentle-AI", "Claude Code", "Selenium"],
-    },
-    {
-      id: "practices",
-      title: "Buenas prácticas",
+      id: "architecture",
+      title: "Arquitectura",
       skills: [
-        "Arquitectura limpia",
+        "Clean Architecture",
         "Arquitectura hexagonal",
-        "Desarrollo guiado por pruebas (TDD)",
-        "Patrones de diseño",
+        "Screaming Architecture",
+        "MVC",
+        "Buenas prácticas de diseño de sistemas",
       ],
+    },
+    {
+      id: "ai-automation",
+      title: "IA y automatización",
+      skills: ["n8n", "Claude Code"],
     },
   ],
 };

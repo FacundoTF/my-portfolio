@@ -1,42 +1,66 @@
-// Provisional content: sample copy to be replaced by the owner. Keep `es.ts` in sync with this file.
+// Keep `es.ts` in sync with this file.
 import type { SkillsContent } from "./types.ts";
 
 export const en: SkillsContent = {
   groups: [
     {
-      id: "frontend",
-      title: "Frontend",
-      skills: ["TypeScript", "React", "Angular", "Vite"],
-    },
-    {
       id: "backend",
       title: "Backend",
-      skills: ["Java", "Deno", "Node.js", "SQL Server", "PostgreSQL", "Zod"],
+      skills: [
+        "Java",
+        "Spring Boot",
+        "Spring Data JPA",
+        "Spring Security",
+        "Node.js",
+        "Express",
+        "C# .NET",
+        "Python",
+        "REST APIs",
+      ],
+    },
+    {
+      id: "frontend",
+      title: "Frontend",
+      skills: ["TypeScript", "Angular", "React", "HTML", "CSS"],
+    },
+    {
+      id: "databases",
+      title: "Databases",
+      skills: ["SQL", "PostgreSQL", "SQL Server", "Supabase"],
+    },
+    {
+      id: "cloud-devops",
+      title: "Cloud & DevOps",
+      skills: [
+        "AWS (EC2, Elastic IP)",
+        "Nginx (reverse proxy)",
+        "Docker",
+        "Git",
+        "GitHub Actions",
+        "Linux",
+        "DNS (DuckDNS)",
+      ],
     },
     {
       id: "testing",
       title: "Testing",
-      skills: ["JUnit", "Mockito", "Playwright", "React Testing Library", "Selenium"],
+      skills: ["JUnit", "Mockito", "Playwright", "React Testing Library"],
     },
     {
-      id: "spring-eco",
-      title: "Spring ecosystem",
-      skills: ["Spring Boot", "Spring Data", "Spring Security"],
-    },
-    {
-      id: "tooling",
-      title: "Tooling & DevOps",
-      skills: ["Git", "GitHub Actions", "Docker", "Gentle-AI", "Claude Code", "Selenium"],
-    },
-    {
-      id: "practices",
-      title: "Good practices",
+      id: "architecture",
+      title: "Architecture",
       skills: [
-        "Clean architecture",
-        "Hexagonal architecture",
-        "Test-driven development",
-        "Design patterns",
+        "Clean Architecture",
+        "Hexagonal Architecture",
+        "Screaming Architecture",
+        "MVC",
+        "Software design best practices",
       ],
+    },
+    {
+      id: "ai-automation",
+      title: "AI & Automation",
+      skills: ["n8n", "Claude Code"],
     },
   ],
 };
